@@ -272,7 +272,7 @@ export function Coach({ cmsData }: { cmsData?: any }) {
             <div className="absolute -inset-3 border border-crimson/20" aria-hidden="true" />
             <img
               src={coachImg}
-              alt="Ryan Vale, founder and head coach of Iron Code"
+              alt="Hamza Mukhtar, founder and head coach of Iron Code"
               loading="lazy"
               width={1024}
               height={1280}
@@ -290,7 +290,7 @@ export function Coach({ cmsData }: { cmsData?: any }) {
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[0.95] font-extrabold uppercase">
-              Ryan Vale
+              Hamza Mukhtar
             </h2>
           </Reveal>
           <Reveal delay={0.12}>
