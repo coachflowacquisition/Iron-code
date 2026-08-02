@@ -11,6 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ApiLeadsRouteImport } from './routes/api/leads'
+import { Route as ApiAdminHomepageRouteImport } from './routes/api/admin/homepage'
+import { Route as ApiAdminMediaRouteImport } from './routes/api/admin/media'
+import { Route as ApiAdminResendKeyRouteImport } from './routes/api/admin/resend-key'
+import { Route as ApiAdminResendSenderRouteImport } from './routes/api/admin/resend-sender'
+import { Route as ApiAdminRevalidateRouteImport } from './routes/api/admin/revalidate'
+import { Route as ApiAdminSettingsRouteImport } from './routes/api/admin/settings'
+import { Route as ApiAdminLeadsIndexRouteImport } from './routes/api/admin/leads/index'
+import { Route as ApiAdminLeadsIdRouteImport } from './routes/api/admin/leads/$id'
+import { Route as ApiAdminPagesIndexRouteImport } from './routes/api/admin/pages/index'
+import { Route as ApiAdminPagesIdIndexRouteImport } from './routes/api/admin/pages/$id/index'
+import { Route as ApiAdminPagesIdPublishRouteImport } from './routes/api/admin/pages/$id/publish'
+import { Route as ApiAdminPagesIdRestoreRouteImport } from './routes/api/admin/pages/$id/restore'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +35,194 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLeadsRoute = ApiLeadsRouteImport.update({
+  id: '/api/leads',
+  path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminHomepageRoute = ApiAdminHomepageRouteImport.update({
+  id: '/api/admin/homepage',
+  path: '/api/admin/homepage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminMediaRoute = ApiAdminMediaRouteImport.update({
+  id: '/api/admin/media',
+  path: '/api/admin/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminResendKeyRoute = ApiAdminResendKeyRouteImport.update({
+  id: '/api/admin/resend-key',
+  path: '/api/admin/resend-key',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminResendSenderRoute = ApiAdminResendSenderRouteImport.update({
+  id: '/api/admin/resend-sender',
+  path: '/api/admin/resend-sender',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminRevalidateRoute = ApiAdminRevalidateRouteImport.update({
+  id: '/api/admin/revalidate',
+  path: '/api/admin/revalidate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminSettingsRoute = ApiAdminSettingsRouteImport.update({
+  id: '/api/admin/settings',
+  path: '/api/admin/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLeadsIndexRoute = ApiAdminLeadsIndexRouteImport.update({
+  id: '/api/admin/leads/',
+  path: '/api/admin/leads/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLeadsIdRoute = ApiAdminLeadsIdRouteImport.update({
+  id: '/api/admin/leads/$id',
+  path: '/api/admin/leads/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminPagesIndexRoute = ApiAdminPagesIndexRouteImport.update({
+  id: '/api/admin/pages/',
+  path: '/api/admin/pages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminPagesIdIndexRoute = ApiAdminPagesIdIndexRouteImport.update({
+  id: '/api/admin/pages/$id/',
+  path: '/api/admin/pages/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminPagesIdPublishRoute = ApiAdminPagesIdPublishRouteImport.update({
+  id: '/api/admin/pages/$id/publish',
+  path: '/api/admin/pages/$id/publish',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminPagesIdRestoreRoute = ApiAdminPagesIdRestoreRouteImport.update({
+  id: '/api/admin/pages/$id/restore',
+  path: '/api/admin/pages/$id/restore',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/api/leads': typeof ApiLeadsRoute
+  '/api/admin/homepage': typeof ApiAdminHomepageRoute
+  '/api/admin/media': typeof ApiAdminMediaRoute
+  '/api/admin/resend-key': typeof ApiAdminResendKeyRoute
+  '/api/admin/resend-sender': typeof ApiAdminResendSenderRoute
+  '/api/admin/revalidate': typeof ApiAdminRevalidateRoute
+  '/api/admin/settings': typeof ApiAdminSettingsRoute
+  '/api/admin/leads/$id': typeof ApiAdminLeadsIdRoute
+  '/api/admin/leads/': typeof ApiAdminLeadsIndexRoute
+  '/api/admin/pages/': typeof ApiAdminPagesIndexRoute
+  '/api/admin/pages/$id/publish': typeof ApiAdminPagesIdPublishRoute
+  '/api/admin/pages/$id/restore': typeof ApiAdminPagesIdRestoreRoute
+  '/api/admin/pages/$id/': typeof ApiAdminPagesIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/api/leads': typeof ApiLeadsRoute
+  '/api/admin/homepage': typeof ApiAdminHomepageRoute
+  '/api/admin/media': typeof ApiAdminMediaRoute
+  '/api/admin/resend-key': typeof ApiAdminResendKeyRoute
+  '/api/admin/resend-sender': typeof ApiAdminResendSenderRoute
+  '/api/admin/revalidate': typeof ApiAdminRevalidateRoute
+  '/api/admin/settings': typeof ApiAdminSettingsRoute
+  '/api/admin/leads/$id': typeof ApiAdminLeadsIdRoute
+  '/api/admin/leads': typeof ApiAdminLeadsIndexRoute
+  '/api/admin/pages': typeof ApiAdminPagesIndexRoute
+  '/api/admin/pages/$id/publish': typeof ApiAdminPagesIdPublishRoute
+  '/api/admin/pages/$id/restore': typeof ApiAdminPagesIdRestoreRoute
+  '/api/admin/pages/$id': typeof ApiAdminPagesIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/api/leads': typeof ApiLeadsRoute
+  '/api/admin/homepage': typeof ApiAdminHomepageRoute
+  '/api/admin/media': typeof ApiAdminMediaRoute
+  '/api/admin/resend-key': typeof ApiAdminResendKeyRoute
+  '/api/admin/resend-sender': typeof ApiAdminResendSenderRoute
+  '/api/admin/revalidate': typeof ApiAdminRevalidateRoute
+  '/api/admin/settings': typeof ApiAdminSettingsRoute
+  '/api/admin/leads/$id': typeof ApiAdminLeadsIdRoute
+  '/api/admin/leads/': typeof ApiAdminLeadsIndexRoute
+  '/api/admin/pages/': typeof ApiAdminPagesIndexRoute
+  '/api/admin/pages/$id/publish': typeof ApiAdminPagesIdPublishRoute
+  '/api/admin/pages/$id/restore': typeof ApiAdminPagesIdRestoreRoute
+  '/api/admin/pages/$id/': typeof ApiAdminPagesIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/api/leads'
+    | '/api/admin/homepage'
+    | '/api/admin/media'
+    | '/api/admin/resend-key'
+    | '/api/admin/resend-sender'
+    | '/api/admin/revalidate'
+    | '/api/admin/settings'
+    | '/api/admin/leads/$id'
+    | '/api/admin/leads/'
+    | '/api/admin/pages/'
+    | '/api/admin/pages/$id/publish'
+    | '/api/admin/pages/$id/restore'
+    | '/api/admin/pages/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin'
-  id: '__root__' | '/' | '/admin'
+  to:
+    | '/'
+    | '/admin'
+    | '/api/leads'
+    | '/api/admin/homepage'
+    | '/api/admin/media'
+    | '/api/admin/resend-key'
+    | '/api/admin/resend-sender'
+    | '/api/admin/revalidate'
+    | '/api/admin/settings'
+    | '/api/admin/leads/$id'
+    | '/api/admin/leads'
+    | '/api/admin/pages'
+    | '/api/admin/pages/$id/publish'
+    | '/api/admin/pages/$id/restore'
+    | '/api/admin/pages/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/api/leads'
+    | '/api/admin/homepage'
+    | '/api/admin/media'
+    | '/api/admin/resend-key'
+    | '/api/admin/resend-sender'
+    | '/api/admin/revalidate'
+    | '/api/admin/settings'
+    | '/api/admin/leads/$id'
+    | '/api/admin/leads/'
+    | '/api/admin/pages/'
+    | '/api/admin/pages/$id/publish'
+    | '/api/admin/pages/$id/restore'
+    | '/api/admin/pages/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  ApiLeadsRoute: typeof ApiLeadsRoute
+  ApiAdminHomepageRoute: typeof ApiAdminHomepageRoute
+  ApiAdminMediaRoute: typeof ApiAdminMediaRoute
+  ApiAdminResendKeyRoute: typeof ApiAdminResendKeyRoute
+  ApiAdminResendSenderRoute: typeof ApiAdminResendSenderRoute
+  ApiAdminRevalidateRoute: typeof ApiAdminRevalidateRoute
+  ApiAdminSettingsRoute: typeof ApiAdminSettingsRoute
+  ApiAdminLeadsIdRoute: typeof ApiAdminLeadsIdRoute
+  ApiAdminLeadsIndexRoute: typeof ApiAdminLeadsIndexRoute
+  ApiAdminPagesIndexRoute: typeof ApiAdminPagesIndexRoute
+  ApiAdminPagesIdPublishRoute: typeof ApiAdminPagesIdPublishRoute
+  ApiAdminPagesIdRestoreRoute: typeof ApiAdminPagesIdRestoreRoute
+  ApiAdminPagesIdIndexRoute: typeof ApiAdminPagesIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +241,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/leads': {
+      id: '/api/leads'
+      path: '/api/leads'
+      fullPath: '/api/leads'
+      preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/homepage': {
+      id: '/api/admin/homepage'
+      path: '/api/admin/homepage'
+      fullPath: '/api/admin/homepage'
+      preLoaderRoute: typeof ApiAdminHomepageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/media': {
+      id: '/api/admin/media'
+      path: '/api/admin/media'
+      fullPath: '/api/admin/media'
+      preLoaderRoute: typeof ApiAdminMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/resend-key': {
+      id: '/api/admin/resend-key'
+      path: '/api/admin/resend-key'
+      fullPath: '/api/admin/resend-key'
+      preLoaderRoute: typeof ApiAdminResendKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/resend-sender': {
+      id: '/api/admin/resend-sender'
+      path: '/api/admin/resend-sender'
+      fullPath: '/api/admin/resend-sender'
+      preLoaderRoute: typeof ApiAdminResendSenderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/revalidate': {
+      id: '/api/admin/revalidate'
+      path: '/api/admin/revalidate'
+      fullPath: '/api/admin/revalidate'
+      preLoaderRoute: typeof ApiAdminRevalidateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/settings': {
+      id: '/api/admin/settings'
+      path: '/api/admin/settings'
+      fullPath: '/api/admin/settings'
+      preLoaderRoute: typeof ApiAdminSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/leads/': {
+      id: '/api/admin/leads/'
+      path: '/api/admin/leads'
+      fullPath: '/api/admin/leads/'
+      preLoaderRoute: typeof ApiAdminLeadsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/leads/$id': {
+      id: '/api/admin/leads/$id'
+      path: '/api/admin/leads/$id'
+      fullPath: '/api/admin/leads/$id'
+      preLoaderRoute: typeof ApiAdminLeadsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/pages/': {
+      id: '/api/admin/pages/'
+      path: '/api/admin/pages'
+      fullPath: '/api/admin/pages/'
+      preLoaderRoute: typeof ApiAdminPagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/pages/$id/': {
+      id: '/api/admin/pages/$id/'
+      path: '/api/admin/pages/$id'
+      fullPath: '/api/admin/pages/$id/'
+      preLoaderRoute: typeof ApiAdminPagesIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/pages/$id/publish': {
+      id: '/api/admin/pages/$id/publish'
+      path: '/api/admin/pages/$id/publish'
+      fullPath: '/api/admin/pages/$id/publish'
+      preLoaderRoute: typeof ApiAdminPagesIdPublishRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/pages/$id/restore': {
+      id: '/api/admin/pages/$id/restore'
+      path: '/api/admin/pages/$id/restore'
+      fullPath: '/api/admin/pages/$id/restore'
+      preLoaderRoute: typeof ApiAdminPagesIdRestoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  ApiLeadsRoute: ApiLeadsRoute,
+  ApiAdminHomepageRoute: ApiAdminHomepageRoute,
+  ApiAdminMediaRoute: ApiAdminMediaRoute,
+  ApiAdminResendKeyRoute: ApiAdminResendKeyRoute,
+  ApiAdminResendSenderRoute: ApiAdminResendSenderRoute,
+  ApiAdminRevalidateRoute: ApiAdminRevalidateRoute,
+  ApiAdminSettingsRoute: ApiAdminSettingsRoute,
+  ApiAdminLeadsIdRoute: ApiAdminLeadsIdRoute,
+  ApiAdminLeadsIndexRoute: ApiAdminLeadsIndexRoute,
+  ApiAdminPagesIndexRoute: ApiAdminPagesIndexRoute,
+  ApiAdminPagesIdPublishRoute: ApiAdminPagesIdPublishRoute,
+  ApiAdminPagesIdRestoreRoute: ApiAdminPagesIdRestoreRoute,
+  ApiAdminPagesIdIndexRoute: ApiAdminPagesIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
