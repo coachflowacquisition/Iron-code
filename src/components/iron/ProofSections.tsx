@@ -1,5 +1,5 @@
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
-import coachImg from "@/assets/coach.jpg";
+import coachImg from "@/assets/coach.png";
 import resultImg from "@/assets/result-1.jpg";
 
 const deliverables = [
