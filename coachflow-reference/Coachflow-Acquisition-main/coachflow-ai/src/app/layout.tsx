@@ -1,0 +1,200 @@
+import type { Metadata } from "next";
+import { DM_Sans, Inter, Bebas_Neue, DM_Serif_Display } from "next/font/google";
+import "./globals.css";
+import { ThemeScript } from "@/components/theme/ThemeScript";
+import { CustomCodeInjector } from "@/components/layout/CustomCodeInjector";
+import { getHomepageContent } from "@/utils/homepageContent";
+import { buildThemeCssVars } from "@/utils/themeCss";
+
+const headingFont = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const bodyFont = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const serifFont = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const adminFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-admin",
+  display: "swap",
+});
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+function compactText(value: unknown) {
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getHomepageContent();
+  const brand = compactText(content.header?.brandText) || "Coachflow Acquisition";
+  const promise = compactText(
+    `${content.hero?.heading?.prefix || ""} ${content.hero?.heading?.highlight || ""}`,
+  );
+  const title = promise ? `${brand} | ${promise}` : brand;
+  const description =
+    compactText(content.hero?.subcopy) ||
+    compactText(content.application?.subcopy) ||
+    "Coachflow Acquisition helps premium coaches build predictable client acquisition systems.";
+  const faviconHref =
+    content.site?.favicon?.url ||
+    "https://ekwydksbprxebgmhbmtj.supabase.co/storage/v1/object/public/assets/coch%20flow%20favicon.png";
+
+  return {
+    metadataBase: new URL("https://www.coachflowacquisition.com"),
+    title,
+    description,
+    keywords: [
+      "AI-driven client acquisition",
+      "digital transformation agency",
+      "B2B growth systems",
+      "lead generation automation",
+      "sales pipeline engineering",
+      "masculinity coaching business growth",
+      "high-ticket sales automation",
+    ],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+    icons: {
+      icon: [{ url: faviconHref }],
+      shortcut: [{ url: faviconHref }],
+      apple: [{ url: faviconHref }],
+    },
+    openGraph: {
+      title,
+      description,
+      url: "https://www.coachflowacquisition.com",
+      siteName: brand,
+      type: "website",
+      images: [
+        {
+          url: faviconHref,
+          width: 800,
+          height: 600,
+          alt: brand,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [faviconHref],
+    },
+  };
+}
+
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const content = await getHomepageContent();
+  const cssVars = buildThemeCssVars(content);
+  const faviconHref =
+    content.site?.favicon?.url ||
+    "https://ekwydksbprxebgmhbmtj.supabase.co/storage/v1/object/public/assets/coch%20flow%20favicon.png";
+  const appleTouchHref = faviconHref;
+  const customCss = content.site?.customCss?.trim() || "";
+  const customJs = content.site?.customJs?.trim() || "";
+  const lower = faviconHref.toLowerCase();
+  const type = lower.endsWith(".png")
+    ? "image/png"
+    : lower.endsWith(".svg")
+      ? "image/svg+xml"
+      : lower.endsWith(".ico")
+        ? "image/x-icon"
+        : undefined;
+  const brand = compactText(content.header?.brandText) || "Coachflow Acquisition";
+  const description =
+    compactText(content.hero?.subcopy) ||
+    compactText(content.application?.subcopy) ||
+    "Coachflow Acquisition helps premium coaches build predictable client acquisition systems.";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: brand,
+    description: description,
+    url: "https://www.coachflowacquisition.com",
+    logo: faviconHref,
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "US",
+    },
+    telephone: "+923076336317",
+    priceRange: "$$$",
+    areaServed: {
+      "@type": "Country",
+      name: "United States",
+    },
+    knowsAbout: [
+      "AI-driven client acquisition",
+      "Digital transformations",
+      "B2B growth systems",
+      "Lead generation automation",
+      "Sales pipeline engineering",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+923076336317",
+      contactType: "sales",
+      availableLanguage: "English",
+    },
+  };
+
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${headingFont.variable} ${bodyFont.variable} ${serifFont.variable} ${adminFont.variable} h-full antialiased`}
+    >
+      <head>
+        <link rel="icon" href={faviconHref} type={type} sizes="any" />
+        <link rel="shortcut icon" href={faviconHref} type={type} />
+        <link rel="apple-touch-icon" href={appleTouchHref} />
+        <style dangerouslySetInnerHTML={{ __html: cssVars }} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet"
+        />
+        <ThemeScript />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-[var(--cf-bg)] text-[var(--cf-text)]">
+        {children}
+        <CustomCodeInjector customCss={customCss} customJs={customJs} />
+      </body>
+    </html>
+  );
+}
