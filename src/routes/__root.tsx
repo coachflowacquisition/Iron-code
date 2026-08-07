@@ -129,10 +129,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const envScript = typeof process !== 'undefined' && process.env ? `window.__ENV__ = {
+    VITE_SUPABASE_URL: ${JSON.stringify(process.env.VITE_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "")},
+    VITE_SUPABASE_ANON_KEY: ${JSON.stringify(process.env.VITE_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "")}
+  };` : '';
+
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        {envScript && <script dangerouslySetInnerHTML={{ __html: envScript }} />}
       </head>
       <body>
         {children}
