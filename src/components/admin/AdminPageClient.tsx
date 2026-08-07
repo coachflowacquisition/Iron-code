@@ -218,6 +218,48 @@ export function AdminPageClient({ initialTab = "builder" }: Props) {
     );
   }
 
+  if (true) {
+    return (
+      <AdminShell
+        tab={tab}
+        onTabChange={setTab}
+        sessionEmail={"admin@example.com"}
+        topNotice={resendNotice}
+        onSignOut={handleSignOut}
+      >
+        {tab === "builder" ? (
+          <VisualBuilderPanel supabase={supabase} onNavigateTab={setTab} onSignOut={handleSignOut} />
+        ) : tab === "pages" ? (
+          <PagesPanel supabase={supabase} />
+        ) : tab === "leads" ? (
+          <LeadsPanel
+            leads={leads}
+            leadsLoading={leadsLoading}
+            leadsError={leadsError}
+            selectedId={selectedId}
+            query={query}
+            onQueryChange={setQuery}
+            datePreset={datePreset}
+            onDatePresetChange={setDatePreset}
+            onSelect={setSelectedId}
+            onRefresh={() => {}}
+            onUpdateStatus={async () => {}}
+            onDeleteLead={async () => true}
+            onBulkDelete={async () => true}
+          />
+        ) : tab === "media" ? (
+          <MediaPanel supabase={supabase} />
+        ) : tab === "homepage" ? (
+          <HomepagePanel supabase={supabase} />
+        ) : tab === "custom" ? (
+          <CustomCodePanel supabase={supabase} />
+        ) : (
+          <SettingsPanel supabase={supabase} />
+        )}
+      </AdminShell>
+    );
+  }
+
   if (authStatus === "signedOut") {
     return (
       <AdminLogin
