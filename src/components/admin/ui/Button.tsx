@@ -10,10 +10,10 @@ export function Button({ variant = "primary", className = "", ...props }: Props)
 
   const styles =
     variant === "primary"
-      ? "bg-[var(--cf-primary)] text-white shadow-lg shadow-black/10 hover:brightness-95"
+      ? "bg-primary text-primary-foreground shadow-lg shadow-black/10 hover:brightness-95"
       : variant === "gold"
-        ? "bg-[var(--cf-accent)] text-white shadow-lg shadow-black/10 hover:brightness-95"
-        : "border border-[var(--cf-border)] bg-transparent text-[var(--cf-text)] hover:bg-white/5";
+        ? "bg-amber-500 text-white shadow-lg shadow-black/10 hover:brightness-95"
+        : "border border-border bg-secondary text-secondary-foreground hover:bg-muted";
 
   return <button className={`${base} ${styles} ${className}`} {...props} />;
 }

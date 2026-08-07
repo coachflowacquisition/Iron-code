@@ -29,7 +29,7 @@ export function Footer({ content, section }: Props) {
                 <Image
                   className="logo-img"
                   src={iconUrl}
-                  alt="Coachflow Acquisition"
+                  alt="Iron Code"
                   width={32}
                   height={32}
                   unoptimized

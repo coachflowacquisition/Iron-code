@@ -24,7 +24,7 @@ export function SectionsList({ sections, selectedSectionId, onSelect, onAdd }: P
             type="button"
             className={
               selectedSectionId === s.id
-                ? "w-full rounded-xl border border-[var(--cf-accent)]/40 bg-[var(--cf-accent)]/10 px-3 py-3 text-left"
+                ? "w-full rounded-xl border border-primary/40 bg-primary/10 px-3 py-3 text-left"
                 : "w-full rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-left hover:bg-white/10"
             }
             onClick={() => onSelect(s.id)}

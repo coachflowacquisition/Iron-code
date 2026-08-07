@@ -16,7 +16,7 @@ export function Select({ label, error, options, placeholder, className = "", ...
         <span className="text-xs font-semibold tracking-wide text-white/70">{label}</span>
       ) : null}
       <select
-        className={`h-11 rounded-xl border border-white/10 bg-white/5 px-4 text-sm text-white outline-none focus:border-[var(--cf-accent)] focus:ring-2 focus:ring-[var(--cf-accent)]/20 ${className}`}
+        className={`h-11 rounded-xl border border-border bg-input px-4 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 ${className}`}
         {...props}
       >
         {placeholder ? (

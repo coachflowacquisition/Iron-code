@@ -24,7 +24,7 @@ function pageDefaults(slug?: string) {
   }
   return {
     title: slug ? slug.replaceAll("-", " ") : "Page",
-    metaDescription: "Coachflow Acquisition",
+    metaDescription: "Iron Code",
   };
 }
 
@@ -58,7 +58,7 @@ export function buildCmsPageHtml({ slug, title, metaDescription, updatedAt, sect
   const defaults = pageDefaults(slug);
   const pageTitle = String(title || defaults.title || "Page").trim();
   const intro = String(
-    metaDescription || defaults.metaDescription || "Coachflow Acquisition",
+    metaDescription || defaults.metaDescription || "Iron Code",
   ).trim();
   const enabled = sections.filter((section) => section.enabled !== false);
   const body = enabled.map(sectionToHtml).filter(Boolean).join("\n");

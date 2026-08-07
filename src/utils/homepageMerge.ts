@@ -351,7 +351,7 @@ export function mergeHomepageContent(
           phone: "",
           message: "",
           tooltip: "Chat with us!",
-          modalTitle: "Coachflow Acquisition",
+          modalTitle: "Iron Code",
           modalSubtitle: "Usually replies instantly",
           buttonText: "Start Chat",
           headerColorHex: "#25D366",
@@ -364,7 +364,7 @@ export function mergeHomepageContent(
         modalTitle:
           c.whatsapp?.modalTitle ??
           homepageDefaults.whatsapp?.modalTitle ??
-          "Coachflow Acquisition",
+          "Iron Code",
         modalSubtitle:
           c.whatsapp?.modalSubtitle ??
           homepageDefaults.whatsapp?.modalSubtitle ??

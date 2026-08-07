@@ -46,7 +46,7 @@ function SectionCard({
       style={style}
       className={
         selected
-          ? "group rounded-2xl border border-[var(--cf-accent)]/35 bg-[var(--cf-accent)]/10"
+          ? "group rounded-2xl border border-primary/35 bg-primary/10"
           : "group rounded-2xl border border-white/10 bg-white/0 hover:bg-white/5"
       }
     >
@@ -121,7 +121,7 @@ export function PageSectionsBlocks({
   };
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[var(--cf-surface-container)] p-4">
+    <div className="rounded-2xl border border-border bg-card p-4">
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/50">

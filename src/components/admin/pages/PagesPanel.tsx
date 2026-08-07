@@ -54,12 +54,12 @@ export function PagesPanel({ supabase }: Props) {
   const canPublish = !m.loading && m.title.trim().length > 0 && m.slug.trim().length > 0;
 
   return (
-    <div className="flex h-full min-h-0 w-full flex-col bg-[var(--cf-bg)]">
+    <div className="flex h-full min-h-0 w-full flex-col bg-background">
       {isMobile ? (
-        <div className="border-b border-white/10 bg-[var(--cf-surface)] px-4 py-3">
+        <div className="border-b border-border bg-card px-4 py-3">
           {!mobileEditorOpen ? (
             <div className="flex items-center justify-between gap-3">
-              <div className="text-base font-semibold text-white">Pages</div>
+              <div className="font-display text-base font-semibold text-foreground">Pages</div>
               <Button className="h-10" disabled={m.loading} onClick={() => setNewPageOpen(true)}>
                 New
               </Button>
@@ -68,7 +68,7 @@ export function PagesPanel({ supabase }: Props) {
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground"
                 onClick={() => {
                   setMobileEditorOpen(false);
                   setSectionModalOpen(false);
@@ -78,16 +78,16 @@ export function PagesPanel({ supabase }: Props) {
                 <ArrowLeft size={18} />
               </button>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-semibold text-white">
+                <div className="truncate text-sm font-semibold text-foreground">
                   {m.title.trim().length ? m.title : "Untitled"}
                 </div>
-                <div className="mt-0.5 truncate text-xs text-white/50">
+                <div className="mt-0.5 truncate text-xs text-muted-foreground">
                   /p/{m.slug || "your-slug"}
                 </div>
               </div>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground"
                 onClick={() => setMoreOpen(true)}
                 aria-label="More"
               >
@@ -114,19 +114,19 @@ export function PagesPanel({ supabase }: Props) {
 
       {!isMobile ? (
         <div className="flex min-h-0 flex-1 gap-3 overflow-hidden p-3">
-          <div className="flex h-full min-h-0 w-[360px] flex-none flex-col rounded-2xl border border-white/10 bg-[var(--cf-surface-container)] p-3">
+          <div className="flex h-full min-h-0 w-[360px] flex-none flex-col rounded-2xl border border-border bg-card p-3">
             <div className="flex items-center justify-between gap-2 px-1">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/50">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                 Pages
               </div>
-              <div className="text-xs text-white/40">{filteredPages.length}</div>
+              <div className="text-xs text-muted-foreground">{filteredPages.length}</div>
             </div>
             <div className="mt-3">
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search pages"
-                className="h-11 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-[var(--cf-accent)] focus:ring-2 focus:ring-[var(--cf-accent)]/20"
+                className="h-11 w-full rounded-xl border border-border bg-input px-4 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
             <div className="mt-3 flex items-center gap-2">
@@ -156,16 +156,16 @@ export function PagesPanel({ supabase }: Props) {
           </div>
 
           <div className="relative flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
-            <div className="rounded-2xl border border-white/10 bg-[var(--cf-surface-container)] px-4 py-3">
+            <div className="rounded-2xl border border-border bg-card px-4 py-3">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <input
                     value={m.title}
                     onChange={(e) => m.setTitle(e.target.value)}
                     placeholder="Page title"
-                    className="w-full truncate bg-transparent text-lg font-semibold text-white outline-none placeholder:text-white/35"
+                    className="w-full truncate bg-transparent text-lg font-semibold text-foreground outline-none placeholder:text-muted-foreground"
                   />
-                  <div className="mt-0.5 truncate text-xs text-white/50">
+                  <div className="mt-0.5 truncate text-xs text-muted-foreground">
                     /p/{m.slug || "your-slug"}
                   </div>
                 </div>
@@ -173,7 +173,7 @@ export function PagesPanel({ supabase }: Props) {
                   className={
                     m.status === "published"
                       ? "inline-flex items-center rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-200"
-                      : "inline-flex items-center rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-white/60"
+                      : "inline-flex items-center rounded-full border border-border bg-secondary px-2.5 py-1 text-[11px] font-semibold text-muted-foreground"
                   }
                 >
                   {m.status === "published" ? "Published" : "Draft"}
@@ -202,7 +202,7 @@ export function PagesPanel({ supabase }: Props) {
                   </Button>
                   <button
                     type="button"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground hover:bg-muted"
                     onClick={() => setMoreOpen(true)}
                     aria-label="More"
                   >
@@ -251,15 +251,15 @@ export function PagesPanel({ supabase }: Props) {
             <div
               className={
                 m.selectedSectionId
-                  ? "pointer-events-auto fixed bottom-0 right-0 top-0 z-50 w-[420px] translate-x-0 border-l border-white/10 bg-[var(--cf-secondary)] transition-transform"
-                  : "pointer-events-none fixed bottom-0 right-0 top-0 z-50 w-[420px] translate-x-full border-l border-white/10 bg-[var(--cf-secondary)] transition-transform"
+                  ? "pointer-events-auto fixed bottom-0 right-0 top-0 z-50 w-[420px] translate-x-0 border-l border-border bg-sidebar transition-transform"
+                  : "pointer-events-none fixed bottom-0 right-0 top-0 z-50 w-[420px] translate-x-full border-l border-border bg-sidebar transition-transform"
               }
             >
               <div className="flex h-full min-h-0 flex-col">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+                <div className="flex items-center justify-between border-b border-border px-4 py-3">
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-white">Inspector</div>
-                    <div className="mt-0.5 truncate text-xs text-white/50">
+                    <div className="text-sm font-semibold text-foreground">Inspector</div>
+                    <div className="mt-0.5 truncate text-xs text-muted-foreground">
                       {m.selectedSection
                         ? (m.selectedSection.settings?.title || m.selectedSection.type).toString()
                         : ""}
@@ -267,7 +267,7 @@ export function PagesPanel({ supabase }: Props) {
                   </div>
                   <button
                     type="button"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground"
                     onClick={() => m.setSelectedSectionId(null)}
                     aria-label="Close inspector"
                   >
@@ -295,7 +295,7 @@ export function PagesPanel({ supabase }: Props) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search pages"
-                className="h-11 w-full rounded-xl border border-white/10 bg-white/5 px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-[var(--cf-accent)] focus:ring-2 focus:ring-[var(--cf-accent)]/20"
+                className="h-11 w-full rounded-xl border border-border bg-input px-4 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
               <PagesList
                 pages={filteredPages}
@@ -309,14 +309,14 @@ export function PagesPanel({ supabase }: Props) {
           ) : (
             <div className="flex h-full min-h-0 flex-col gap-3 p-3">
               <div className="flex flex-col gap-3">
-                <div className="rounded-2xl border border-white/10 bg-[var(--cf-surface-container)] px-4 py-3">
+                <div className="rounded-2xl border border-border bg-card px-4 py-3">
                   <input
                     value={m.title}
                     onChange={(e) => m.setTitle(e.target.value)}
                     placeholder="Page title"
-                    className="w-full bg-transparent text-lg font-semibold text-white outline-none placeholder:text-white/35"
+                    className="w-full bg-transparent text-lg font-semibold text-foreground outline-none placeholder:text-muted-foreground"
                   />
-                  <div className="mt-1 text-xs text-white/50">/p/{m.slug || "your-slug"}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">/p/{m.slug || "your-slug"}</div>
                 </div>
 
                 <PageEditor
@@ -386,14 +386,14 @@ export function PagesPanel({ supabase }: Props) {
       {moreOpen ? (
         <div className="fixed inset-0 z-[1000] bg-black/60 p-4" onClick={() => setMoreOpen(false)}>
           <div
-            className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[var(--cf-secondary)] shadow-2xl"
+            className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-deep"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <div className="text-sm font-semibold text-white">Actions</div>
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+              <div className="text-sm font-semibold text-foreground">Actions</div>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-foreground"
                 onClick={() => setMoreOpen(false)}
                 aria-label="Close"
               >

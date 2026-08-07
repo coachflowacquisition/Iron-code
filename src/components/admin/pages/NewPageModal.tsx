@@ -67,7 +67,7 @@ export function NewPageModal({ open, pages, onClose, onCreate }: Props) {
       aria-modal="true"
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[var(--cf-surface-container)] shadow-2xl"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-card shadow-deep"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-white/5 px-5 py-4">
@@ -107,9 +107,9 @@ export function NewPageModal({ open, pages, onClose, onCreate }: Props) {
             />
           </div>
 
-          <div className="mt-4 rounded-2xl border border-white/10 bg-[var(--cf-surface-low)] px-4 py-3">
+          <div className="mt-4 rounded-2xl border border-border bg-background px-4 py-3">
             <div className="flex items-center gap-3">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[var(--cf-accent)]">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-background text-primary">
                 {pageTypeIcon(derivedSlug)}
               </div>
               <div className="min-w-0 flex-1">

@@ -503,7 +503,7 @@ export function attachLandingBootstrap(
     try {
       if (!c) return;
       const rebuilt = c.rebuilt || {};
-      const brandText = c.header?.brandText ? String(c.header.brandText) : "Coachflow Acquisition";
+      const brandText = c.header?.brandText ? String(c.header.brandText) : "Iron Code";
       setText(q(".nav-logo"), brandText);
       setText(q("footer .footer-logo"), c.footer?.brandText || brandText);
 

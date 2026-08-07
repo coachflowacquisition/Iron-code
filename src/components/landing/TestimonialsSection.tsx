@@ -138,7 +138,7 @@ export function TestimonialsSection({ section }: Props) {
       return {
         id: block.id,
         name: isRealTestimonial
-          ? asString((content as any).name) || "Coachflow Acquisition client"
+          ? asString((content as any).name) || "Iron Code client"
           : fallbackProofTitle(index),
         role: isRealTestimonial
           ? asString((content as any).role || (content as any).title) ||
@@ -214,7 +214,7 @@ export function TestimonialsSection({ section }: Props) {
         </div>
 
         {showStats ? (
-          <div className="proof-stats" aria-label="Coachflow Acquisition proof metrics">
+          <div className="proof-stats" aria-label="Iron Code proof metrics">
             {stats.map((stat) => (
               <div key={`${stat.value}-${stat.label}`} className="proof-stat">
                 <strong>{stat.value}</strong>
@@ -224,7 +224,7 @@ export function TestimonialsSection({ section }: Props) {
           </div>
         ) : null}
 
-        <div className="proof-carousel" aria-label="Coachflow Acquisition proof signals">
+        <div className="proof-carousel" aria-label="Iron Code proof signals">
           <div className="proof-carousel-controls">
             <button
               type="button"

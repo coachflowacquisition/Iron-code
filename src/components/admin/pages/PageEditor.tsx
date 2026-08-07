@@ -36,8 +36,8 @@ export function PageEditor({
 }: Props) {
   return (
     <div className="flex flex-col gap-3">
-      <div className="rounded-2xl border border-white/10 bg-[var(--cf-surface-container)] p-4">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/50">
+      <div className="rounded-2xl border border-border bg-card p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
           Basic info
         </div>
         <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -80,15 +80,15 @@ export function PageEditor({
               { value: "published", label: "Published" },
             ]}
           />
-          <div className="rounded-2xl border border-white/10 bg-[var(--cf-surface-low)] px-4 py-3">
-            <div className="text-xs font-semibold text-white/70">URL</div>
-            <div className="mt-1 truncate text-sm text-white">/p/{slug || "your-slug"}</div>
+          <div className="rounded-2xl border border-border bg-card px-4 py-3">
+            <div className="text-xs font-semibold text-muted-foreground">URL</div>
+            <div className="mt-1 truncate text-sm text-foreground">/p/{slug || "your-slug"}</div>
           </div>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-[var(--cf-surface-container)] p-4">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white/50">
+      <div className="rounded-2xl border border-border bg-card p-4">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
           SEO
         </div>
         <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -102,19 +102,19 @@ export function PageEditor({
             label="Meta description"
             value={metaDescription}
             onChange={(e) => onMetaDescriptionChange(e.target.value)}
-            placeholder="Privacy Policy for Coachflow Acquisition."
+            placeholder="Privacy Policy for Iron Code."
           />
         </div>
-        <div className="mt-4 rounded-2xl border border-white/10 bg-[var(--cf-surface-low)] px-4 py-3">
-          <div className="text-xs font-semibold text-white/70">Search preview</div>
+        <div className="mt-4 rounded-2xl border border-border bg-card px-4 py-3">
+          <div className="text-xs font-semibold text-muted-foreground">Search preview</div>
           <div className="mt-2">
-            <div className="truncate text-sm font-semibold text-[var(--cf-accent)]">
+            <div className="truncate text-sm font-semibold text-primary">
               {(metaTitle || "Meta title").trim()}
             </div>
-            <div className="mt-1 truncate text-xs text-white/50">
-              https://coachflow.ai/p/{slug || "your-slug"}
+            <div className="mt-1 truncate text-xs text-muted-foreground">
+              https://ironcode.com/p/{slug || "your-slug"}
             </div>
-            <div className="mt-1 line-clamp-2 text-sm text-white/70">
+            <div className="mt-1 line-clamp-2 text-sm text-muted-foreground">
               {(metaDescription || "Meta description").trim()}
             </div>
           </div>

@@ -240,7 +240,7 @@ function mergeContent(c: Partial<HomepageContent> | null): HomepageContent {
           phone: "",
           message: "",
           tooltip: "Chat with us!",
-          modalTitle: "Coachflow Acquisition",
+          modalTitle: "Iron Code",
           modalSubtitle: "Usually replies instantly",
           buttonText: "Start Chat",
           headerColorHex: "#25D366",
@@ -253,7 +253,7 @@ function mergeContent(c: Partial<HomepageContent> | null): HomepageContent {
         modalTitle:
           c.whatsapp?.modalTitle ??
           homepageDefaults.whatsapp?.modalTitle ??
-          "Coachflow Acquisition",
+          "Iron Code",
         modalSubtitle:
           c.whatsapp?.modalSubtitle ??
           homepageDefaults.whatsapp?.modalSubtitle ??
@@ -354,7 +354,7 @@ function SectionRow({
       style={style}
       className={
         selected
-          ? "rounded-2xl border border-[var(--cf-accent)]/40 bg-[var(--cf-accent)]/10"
+          ? "rounded-2xl border border-primary/40 bg-primary/10"
           : "rounded-2xl border border-white/10 bg-white/5 hover:bg-white/7"
       }
     >
@@ -1583,10 +1583,10 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
   return (
     <div
       ref={builderRootRef}
-      className="flex h-full min-w-0 flex-col overflow-hidden bg-[var(--cf-bg)]"
+      className="flex h-full min-w-0 flex-col overflow-hidden bg-background"
     >
       <div className="hidden lg:flex flex-col">
-        <div className="sticky top-0 z-30 border-b border-white/10 bg-[var(--cf-secondary)]/80 backdrop-blur">
+        <div className="sticky top-0 z-30 border-b border-border bg-sidebar/80 backdrop-blur">
           {/* Primary row: always visible */}
           <div className="flex min-w-0 items-center gap-2 px-3 py-2">
             {/* Panel toggles */}
@@ -1594,7 +1594,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
               <button
                 type="button"
                 title={sectionsOpen ? "Hide sections" : "Show sections"}
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-xs font-bold transition-colors ${sectionsOpen ? "bg-[var(--cf-accent)] text-[#0A0F1E]" : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"}`}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-xs font-bold transition-colors ${sectionsOpen ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground hover:bg-muted hover:text-foreground"}`}
                 onClick={() => setSectionsOpen((v) => !v)}
                 aria-label="Toggle sections panel"
               >
@@ -1676,7 +1676,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
               {/* Publish — only enabled when actively editing the draft to avoid publishing hidden content */}
               <button
                 type="button"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--cf-accent)] px-2.5 text-xs font-bold text-[#0A0F1E] hover:brightness-95 disabled:opacity-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-2.5 text-xs font-bold text-primary-foreground hover:brightness-95 disabled:opacity-50"
                 disabled={!draft || publishing || viewMode !== "draft"}
                 title={
                   viewMode !== "draft"
@@ -1700,7 +1700,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
                 </button>
 
                 {builderMoreOpen ? (
-                  <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-white/10 bg-[var(--cf-secondary)] p-2 shadow-2xl">
+                  <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-border bg-card p-2 shadow-deep">
                     <button
                       type="button"
                       className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs text-white/80 hover:bg-white/10"
@@ -1743,7 +1743,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
                               </div>
                               <button
                                 type="button"
-                                className="inline-flex h-7 items-center rounded-lg bg-[var(--cf-accent)] px-2 text-[11px] font-bold text-[#0A0F1E]"
+                                className="inline-flex h-7 items-center rounded-lg bg-primary px-2 text-[11px] font-bold text-primary-foreground"
                                 onClick={() => {
                                   setDraft(b.content);
                                   setViewMode("draft");
@@ -1805,7 +1805,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
               <button
                 type="button"
                 title={inspectorOpen ? "Hide inspector" : "Show inspector"}
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 text-xs font-bold transition-colors ${inspectorOpen ? "bg-[var(--cf-accent)] text-[#0A0F1E]" : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"}`}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-xs font-bold transition-colors ${inspectorOpen ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground hover:bg-muted hover:text-foreground"}`}
                 onClick={() => setInspectorOpen((v) => !v)}
                 aria-label="Toggle inspector panel"
               >
@@ -1816,7 +1816,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
         </div>
       </div>
       <div className="lg:hidden">
-        <div className="sticky top-0 z-30 border-b border-white/10 bg-[var(--cf-secondary)]/85 px-4 py-3 backdrop-blur">
+        <div className="sticky top-0 z-30 border-b border-border bg-sidebar/85 px-4 py-3 backdrop-blur">
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
@@ -1828,8 +1828,8 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
             </button>
 
             <div className="flex min-w-0 flex-1 items-center gap-2">
-              <span className="inline-flex h-2 w-2 rounded-full bg-[var(--cf-accent)]" />
-              <div className="truncate text-sm font-semibold text-white">Coachflow Acquisition</div>
+              <span className="inline-flex h-2 w-2 rounded-full bg-primary" />
+              <div className="truncate text-sm font-semibold text-white">Iron Code</div>
             </div>
 
             <button
@@ -1849,7 +1849,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
           <div className="mt-2 flex items-center justify-end">
             <button
               type="button"
-              className="inline-flex h-9 items-center justify-center rounded-xl bg-[var(--cf-accent)] px-3 text-xs font-bold text-[#0A0F1E] disabled:opacity-50"
+              className="inline-flex h-9 items-center justify-center rounded-xl bg-primary px-3 text-xs font-bold text-primary-foreground disabled:opacity-50"
               disabled={!draft || publishing || viewMode !== "draft"}
               onClick={publishNow}
             >
@@ -1898,7 +1898,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
               </button>
               <button
                 type="button"
-                className="inline-flex h-9 items-center justify-center rounded-xl bg-[var(--cf-accent)] px-3 text-xs font-bold text-[#0A0F1E] hover:brightness-95 disabled:opacity-50"
+                className="inline-flex h-9 items-center justify-center rounded-xl bg-primary px-3 text-xs font-bold text-primary-foreground hover:brightness-95 disabled:opacity-50"
                 disabled={publishing || !draft || viewMode !== "draft"}
                 onClick={forcePublishNow}
               >
@@ -1929,7 +1929,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
             <div className="flex flex-shrink-0 flex-wrap items-center gap-2">
               <button
                 type="button"
-                className="inline-flex h-9 items-center justify-center rounded-xl bg-[var(--cf-accent)] px-3 text-xs font-bold text-[#0A0F1E] hover:brightness-95"
+                className="inline-flex h-9 items-center justify-center rounded-xl bg-primary px-3 text-xs font-bold text-primary-foreground hover:brightness-95"
                 onClick={() => {
                   setViewMode("draft");
                   setNotice("Continuing draft. Changes will overwrite the saved draft.");
@@ -1960,7 +1960,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
 
       <div className="cf-builder-workspace relative flex min-h-0 min-w-0 flex-1 gap-2 overflow-hidden p-2 pb-24 lg:flex-row lg:pb-2">
         <div
-          className={`${mobilePane === "sections" ? "flex" : "hidden"} h-full min-h-0 flex-col rounded-2xl border border-white/10 bg-[var(--cf-secondary)]/60 p-3 lg:flex lg:flex-none`}
+          className={`${mobilePane === "sections" ? "flex" : "hidden"} h-full min-h-0 flex-col rounded-2xl border border-border bg-sidebar/60 p-3 lg:flex lg:flex-none`}
           style={sectionsPanelStyle}
         >
           <div className="mb-3 flex items-center justify-between">
@@ -2034,7 +2034,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
               <div
                 className={
                   selectedId === "__whatsapp"
-                    ? "rounded-2xl border border-[var(--cf-accent)]/40 bg-[var(--cf-accent)]/10"
+                    ? "rounded-2xl border border-primary/40 bg-primary/10"
                     : "rounded-2xl border border-white/10 bg-white/5 hover:bg-white/7"
                 }
               >
@@ -2118,7 +2118,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
                                 type: "social_link",
                                 content: {
                                   platform: "instagram",
-                                  url: "https://www.instagram.com/coachflow_acquisition/",
+                                  url: "https://www.instagram.com/iron_code/",
                                   enabled: true,
                                   icon: { type: "library", value: "instagram" },
                                 },
@@ -2184,7 +2184,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
         </div>
 
         <div
-          className={`${mobilePane === "inspector" ? "flex" : "hidden"} h-full min-h-0 flex-col rounded-2xl border border-white/10 bg-[var(--cf-secondary)]/60 p-4 lg:flex lg:flex-none`}
+          className={`${mobilePane === "inspector" ? "flex" : "hidden"} h-full min-h-0 flex-col rounded-2xl border border-border bg-sidebar/60 p-4 lg:flex lg:flex-none`}
           style={inspectorPanelStyle}
         >
           <div className="mb-3 flex items-center justify-between">
@@ -3419,7 +3419,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
                             type: "social_link",
                             content: {
                               platform: "instagram",
-                              url: "https://www.instagram.com/coachflow_acquisition/",
+                              url: "https://www.instagram.com/iron_code/",
                               enabled: true,
                               icon: { type: "library", value: "instagram" },
                             },
@@ -5329,7 +5329,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-white/10 bg-[var(--cf-secondary)] p-3 shadow-2xl"
+            className="w-full max-w-sm rounded-2xl border border-border bg-card p-3 shadow-deep"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-2 py-2">
@@ -5392,7 +5392,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
           onClick={() => setMobileActionsOpen(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-white/10 bg-[var(--cf-secondary)] p-3 shadow-2xl"
+            className="w-full max-w-sm rounded-2xl border border-border bg-card p-3 shadow-deep"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-2 py-2">
@@ -5467,14 +5467,14 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
       ) : null}
 
       <div className="lg:hidden">
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[var(--cf-secondary)]/90 backdrop-blur">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-sidebar/90 backdrop-blur">
           <div className="grid grid-cols-3">
             <button
               type="button"
               onClick={() => setMobilePane("sections")}
               className={
                 mobilePane === "sections"
-                  ? "flex flex-col items-center gap-1 border-b-2 border-[var(--cf-accent)] py-2 text-[var(--cf-accent)]"
+                  ? "flex flex-col items-center gap-1 border-b-2 border-primary py-2 text-primary"
                   : "flex flex-col items-center gap-1 border-b-2 border-transparent py-2 text-white/70"
               }
             >
@@ -5486,7 +5486,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
               onClick={() => setMobilePane("preview")}
               className={
                 mobilePane === "preview"
-                  ? "flex flex-col items-center gap-1 border-b-2 border-[var(--cf-accent)] py-2 text-[var(--cf-accent)]"
+                  ? "flex flex-col items-center gap-1 border-b-2 border-primary py-2 text-primary"
                   : "flex flex-col items-center gap-1 border-b-2 border-transparent py-2 text-white/70"
               }
             >
@@ -5498,7 +5498,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
               onClick={() => setMobilePane("inspector")}
               className={
                 mobilePane === "inspector"
-                  ? "flex flex-col items-center gap-1 border-b-2 border-[var(--cf-accent)] py-2 text-[var(--cf-accent)]"
+                  ? "flex flex-col items-center gap-1 border-b-2 border-primary py-2 text-primary"
                   : "flex flex-col items-center gap-1 border-b-2 border-transparent py-2 text-white/70"
               }
             >

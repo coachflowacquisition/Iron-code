@@ -15,7 +15,7 @@ export const Route = createFileRoute("/admin")({
 function AdminRoute() {
   const { tab } = Route.useSearch();
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0a0a0b] dark:text-slate-200">
+    <div className="dark min-h-screen bg-background text-foreground">
       <AdminPageClient initialTab={(tab as Tab) || "builder"} />
     </div>
   );

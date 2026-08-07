@@ -120,7 +120,7 @@ export function Header({ content }: Props) {
                   <Image
                     className="logo-img"
                     src={iconUrl}
-                    alt="Coachflow Acquisition"
+                    alt="Iron Code"
                     width={32}
                     height={32}
                     unoptimized
@@ -181,7 +181,7 @@ export function Header({ content }: Props) {
                   <Image
                     className="logo-img"
                     src={iconUrl}
-                    alt="Coachflow Acquisition"
+                    alt="Iron Code"
                     width={32}
                     height={32}
                     unoptimized

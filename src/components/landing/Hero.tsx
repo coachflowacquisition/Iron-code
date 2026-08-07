@@ -116,7 +116,7 @@ export function Hero({ content, section }: Props) {
           <div
             className="hero-visual"
             data-reveal="right"
-            aria-label="Coachflow Acquisition pipeline metrics"
+            aria-label="Iron Code pipeline metrics"
           >
             <div className="hero-panel">
               <div className="hero-panel-glow" aria-hidden="true" />

@@ -62,9 +62,9 @@ export function getRequiredPageDefinition(
       slug,
       title: "Privacy Policy",
       navLabel: "Privacy Policy",
-      metaTitle: "Privacy Policy | Coachflow Acquisition",
+      metaTitle: "Privacy Policy | Iron Code",
       metaDescription:
-        "How Coachflow Acquisition handles application, website, and communication data.",
+        "How Iron Code handles application, website, and communication data.",
       showInHeaderNav: false,
       showInFooterNav: true,
       status: "published",
@@ -73,7 +73,7 @@ export function getRequiredPageDefinition(
           rich(
             "privacy-introduction",
             "Introduction",
-            `<p>Last updated: ${LAST_UPDATED}</p><p>Coachflow Acquisition respects the privacy of coaches and business owners who visit our website, submit an application, or communicate with our team. This policy explains what we collect, why we collect it, and how you can contact us about your information.</p>`,
+            `<p>Last updated: ${LAST_UPDATED}</p><p>Iron Code respects the privacy of coaches and business owners who visit our website, submit an application, or communicate with our team. This policy explains what we collect, why we collect it, and how you can contact us about your information.</p>`,
           ),
           rich(
             "privacy-information",
@@ -129,9 +129,9 @@ export function getRequiredPageDefinition(
       slug,
       title: "Terms of Service",
       navLabel: "Terms of Service",
-      metaTitle: "Terms of Service | Coachflow Acquisition",
+      metaTitle: "Terms of Service | Iron Code",
       metaDescription:
-        "Terms for using the Coachflow Acquisition website and applying for service.",
+        "Terms for using the Iron Code website and applying for service.",
       showInHeaderNav: false,
       showInFooterNav: true,
       status: "published",
@@ -140,12 +140,12 @@ export function getRequiredPageDefinition(
           rich(
             "terms-introduction",
             "Introduction",
-            `<p>Last updated: ${LAST_UPDATED}</p><p>These Terms govern your use of the Coachflow Acquisition website and your decision to submit an application or communicate with our team. By using the site, you agree to these Terms.</p>`,
+            `<p>Last updated: ${LAST_UPDATED}</p><p>These Terms govern your use of the Iron Code website and your decision to submit an application or communicate with our team. By using the site, you agree to these Terms.</p>`,
           ),
           rich(
             "terms-service",
             "Service Overview",
-            "<p>Coachflow Acquisition provides client acquisition advisory, systems, and execution support for selected coaching businesses. Engagements are accepted at our discretion after an application and fit conversation.</p>",
+            "<p>Iron Code provides client acquisition advisory, systems, and execution support for selected coaching businesses. Engagements are accepted at our discretion after an application and fit conversation.</p>",
           ),
           rich(
             "terms-application",
@@ -170,12 +170,12 @@ export function getRequiredPageDefinition(
           rich(
             "terms-ip",
             "Intellectual Property",
-            "<p>Website content, frameworks, playbooks, templates, and materials are owned by Coachflow Acquisition or its licensors. You may use them only as authorized in writing as part of an engagement.</p>",
+            "<p>Website content, frameworks, playbooks, templates, and materials are owned by Iron Code or its licensors. You may use them only as authorized in writing as part of an engagement.</p>",
           ),
           rich(
             "terms-liability",
             "Limitation of Liability",
-            "<p>To the extent allowed by law, Coachflow Acquisition and its providers are not liable for indirect, incidental, special, or consequential damages from use of this website or services.</p>",
+            "<p>To the extent allowed by law, Iron Code and its providers are not liable for indirect, incidental, special, or consequential damages from use of this website or services.</p>",
           ),
           rich(
             "terms-contact",
@@ -195,9 +195,9 @@ export function getRequiredPageDefinition(
     slug: "contact",
     title: "Contact",
     navLabel: "Contact",
-    metaTitle: "Contact | Coachflow Acquisition",
+    metaTitle: "Contact | Iron Code",
     metaDescription:
-      "Contact Coachflow Acquisition or apply for a client acquisition conversation.",
+      "Contact Iron Code or apply for a client acquisition conversation.",
     showInHeaderNav: false,
     showInFooterNav: true,
     status: "published",

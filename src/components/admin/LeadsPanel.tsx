@@ -113,8 +113,8 @@ export function LeadsPanel({
     <div className="flex flex-1 flex-col gap-4 px-4 pb-8 lg:px-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Leads</h1>
-          <p className="mt-1 text-sm text-white/60">Newest first. Click a row to view details.</p>
+          <h1 className="font-display text-2xl font-bold text-foreground">Leads</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Newest first. Click a row to view details.</p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -126,7 +126,7 @@ export function LeadsPanel({
           <select
             value={datePreset}
             onChange={(e) => onDatePresetChange(e.target.value as Props["datePreset"])}
-            className="h-11 rounded-xl border border-white/10 bg-white/5 px-3 text-sm text-white outline-none focus:border-[var(--cf-accent)] focus:ring-2 focus:ring-[var(--cf-accent)]/20"
+            className="h-11 rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
           >
             <option value="today">Today</option>
             <option value="last7">Last 7 days</option>
@@ -155,7 +155,7 @@ export function LeadsPanel({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/70">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
         <div>{selectedLeadIds.length} selected</div>
         <Button
           variant="secondary"
@@ -174,10 +174,10 @@ export function LeadsPanel({
       </div>
 
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
-              <thead className="border-b border-white/10 bg-white/5 text-xs uppercase tracking-wide text-white/50">
+              <thead className="border-b border-border bg-card text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">
                     <input
@@ -211,8 +211,8 @@ export function LeadsPanel({
                     key={l.id}
                     className={
                       selectedId === l.id
-                        ? "bg-[#0fa3a3]/5"
-                        : "hover:bg-slate-50 dark:hover:bg-white/5"
+                        ? "bg-primary/5"
+                        : "hover:bg-muted/50"
                     }
                   >
                     <td className="px-4 py-3">
@@ -238,11 +238,11 @@ export function LeadsPanel({
                         {l.name}
                       </button>
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{l.email}</td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                    <td className="px-4 py-3 text-card-foreground">{l.email}</td>
+                    <td className="px-4 py-3 text-card-foreground">
                       {l.phone || "—"}
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                    <td className="px-4 py-3 text-card-foreground">
                       {selectedTier(l) || "—"}
                     </td>
                     <td className="px-4 py-3">
@@ -251,14 +251,14 @@ export function LeadsPanel({
                         onChange={async (e) => {
                           await onUpdateStatus(l.id, e.target.value as Lead["status"]);
                         }}
-                        className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 outline-none ring-[#0fa3a3]/30 focus:ring-4 dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
+                        className="h-9 rounded-lg border border-border bg-input px-2 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-primary/20"
                       >
                         <option value="new">new</option>
                         <option value="contacted">contacted</option>
                         <option value="closed">closed</option>
                       </select>
                     </td>
-                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">
+                    <td className="px-4 py-3 text-muted-foreground">
                       {formatDate(l.created_at)}
                     </td>
                     <td className="px-4 py-3">
@@ -277,7 +277,7 @@ export function LeadsPanel({
                   <tr>
                     <td
                       colSpan={8}
-                      className="px-4 py-10 text-center text-sm text-slate-500 dark:text-slate-400"
+                      className="px-4 py-10 text-center text-sm text-muted-foreground"
                     >
                       No leads yet.
                     </td>
@@ -300,12 +300,12 @@ export function LeadsPanel({
 
       {confirmDelete ? (
         <div className="fixed inset-0 z-[10060] flex items-center justify-center bg-black/70 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0b1414] p-5 shadow-2xl">
-            <div className="text-lg font-bold text-white">Delete leads?</div>
-            <p className="mt-2 text-sm text-white/65">
+          <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-deep">
+            <div className="font-display text-lg font-bold text-foreground">Delete leads?</div>
+            <p className="mt-2 text-sm text-muted-foreground">
               This will permanently delete selected leads.
             </p>
-            <p className="mt-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/75">
+            <p className="mt-3 rounded-xl border border-border bg-card px-3 py-2 text-sm text-foreground">
               {confirmDelete.label}
             </p>
             <div className="mt-5 flex items-center justify-end gap-3">

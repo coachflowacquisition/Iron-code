@@ -184,8 +184,8 @@ export function MediaPanel({ supabase }: Props) {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 pb-10 lg:px-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Media</h1>
-        <p className="mt-1 text-sm text-white/60">
+        <h1 className="font-display text-2xl font-bold text-foreground">Media</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Upload, browse, copy, and safely remove assets from the Supabase bucket.
         </p>
       </div>
@@ -201,10 +201,10 @@ export function MediaPanel({ supabase }: Props) {
         </div>
       ) : null}
 
-      <div className="grid gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 lg:grid-cols-[240px_1fr]">
+      <div className="grid gap-4 rounded-2xl border border-border bg-card p-4 lg:grid-cols-[240px_1fr]">
         <div className="flex flex-col gap-3">
-          <div className="rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-xs text-white/70">
-            Bucket: <span className="font-semibold text-white">assets</span>
+          <div className="rounded-xl border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
+            Bucket: <span className="font-semibold text-foreground">assets</span>
           </div>
           <Input
             label="Folder"
@@ -232,7 +232,7 @@ export function MediaPanel({ supabase }: Props) {
           >
             Refresh
           </Button>
-          <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-sm text-white/80">
+          <label className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-3 text-sm text-foreground">
             <input
               type="checkbox"
               checked={forceDelete}
@@ -244,17 +244,17 @@ export function MediaPanel({ supabase }: Props) {
         </div>
 
         <div className="min-h-[420px]">
-          {loading ? <div className="text-sm text-white/60">Loading...</div> : null}
+          {loading ? <div className="text-sm text-muted-foreground">Loading...</div> : null}
           {!loading && !filtered.length ? (
-            <div className="text-sm text-white/60">No assets found in this folder.</div>
+            <div className="text-sm text-muted-foreground">No assets found in this folder.</div>
           ) : null}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((asset) => (
               <div
                 key={asset.path}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-black/20"
+                className="overflow-hidden rounded-2xl border border-border bg-card"
               >
-                <div className="aspect-video bg-black/30">
+                <div className="aspect-video bg-muted">
                   {isImage(asset) ? (
                     <Image
                       src={asset.url}
@@ -267,15 +267,15 @@ export function MediaPanel({ supabase }: Props) {
                   ) : isVideo(asset) ? (
                     <video src={asset.url} className="h-full w-full object-cover" controls muted />
                   ) : (
-                    <div className="flex h-full items-center justify-center px-4 text-center text-xs text-white/60">
+                    <div className="flex h-full items-center justify-center px-4 text-center text-xs text-muted-foreground">
                       {asset.mimeType || "File"}
                     </div>
                   )}
                 </div>
                 <div className="space-y-3 p-3">
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-semibold text-white">{asset.name}</div>
-                    <div className="mt-1 break-all text-[11px] text-white/45">{asset.path}</div>
+                    <div className="truncate text-sm font-semibold text-foreground">{asset.name}</div>
+                    <div className="mt-1 break-all text-[11px] text-muted-foreground">{asset.path}</div>
                   </div>
                   {asset.inUse ? (
                     <div className="inline-flex rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 text-[11px] font-semibold text-amber-200">

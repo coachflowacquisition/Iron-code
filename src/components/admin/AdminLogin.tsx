@@ -20,10 +20,10 @@ export function AdminLogin({
 }: Props) {
   return (
     <div className="flex flex-1 items-center justify-center px-6 py-16">
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#112121] p-8 text-white shadow-xl shadow-black/20">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-card-foreground shadow-deep">
         <div className="mb-6">
-          <h1 className="text-xl font-bold">Admin sign in</h1>
-          <p className="mt-1 text-sm text-white/60">
+          <h1 className="font-display text-xl font-bold">Admin sign in</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Sign in with your Supabase Auth admin email + password.
           </p>
         </div>

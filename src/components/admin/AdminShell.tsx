@@ -112,13 +112,13 @@ export function AdminShell({
   }, [isMobile]);
 
   return (
-    <div className="cf-admin flex h-[100dvh] overflow-hidden bg-[var(--cf-bg)] text-[var(--cf-text)]">
+    <div className="flex h-[100dvh] overflow-hidden bg-background text-foreground">
       {!isMobile ? (
         <aside
           className={
             sidebarCollapsed
-              ? "flex w-[72px] flex-col border-r border-white/10 bg-[var(--cf-secondary)] px-2 py-4"
-              : "flex w-[248px] flex-col border-r border-white/10 bg-[var(--cf-secondary)] px-3 py-5"
+              ? "flex w-[80px] flex-col items-center border-r border-border bg-sidebar py-6"
+              : "flex w-[248px] flex-col border-r border-border bg-sidebar px-3 py-5"
           }
         >
           <div
@@ -129,15 +129,15 @@ export function AdminShell({
             }
           >
             <Image
-              src="https://ekwydksbprxebgmhbmtj.supabase.co/storage/v1/object/public/assets/header%20icon.png"
-              alt="Coachflow Acquisition"
+              src="/favicon.png"
+              alt="Iron Code"
               className={sidebarCollapsed ? "h-8 w-8 rounded-xl" : "h-7 w-7 rounded-xl"}
               width={32}
               height={32}
               unoptimized
             />
             {!sidebarCollapsed ? (
-              <div className="text-sm font-bold">Coachflow Acquisition</div>
+              <div className="font-display text-sm font-bold tracking-wide">Iron Code</div>
             ) : null}
           </div>
 
@@ -151,11 +151,11 @@ export function AdminShell({
                 className={
                   tab === i.tab
                     ? sidebarCollapsed
-                      ? "flex items-center justify-center rounded-2xl bg-white/10 p-3 text-white"
-                      : "flex items-center gap-3 rounded-2xl bg-white/10 px-3 py-2.5 text-left text-sm font-semibold text-white"
+                      ? "flex items-center justify-center rounded-2xl bg-secondary p-3 text-secondary-foreground"
+                      : "flex items-center gap-3 rounded-2xl bg-secondary px-3 py-2.5 text-left text-sm font-semibold text-secondary-foreground"
                     : sidebarCollapsed
-                      ? "flex items-center justify-center rounded-2xl p-3 text-white/70 hover:bg-white/5 hover:text-white"
-                      : "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm text-white/70 hover:bg-white/5 hover:text-white"
+                      ? "flex items-center justify-center rounded-2xl p-3 text-muted-foreground hover:bg-muted hover:text-foreground"
+                      : "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
                 }
               >
                 <span
@@ -179,7 +179,7 @@ export function AdminShell({
 
       <div className="flex min-h-0 flex-1 flex-col">
         {tab !== "builder" ? (
-          <div className="flex items-center justify-between border-b border-white/10 bg-[var(--cf-secondary)] px-4 py-3 lg:px-6">
+          <div className="flex items-center justify-between border-b border-border bg-sidebar px-4 py-3 lg:px-6">
             <div className="flex items-center gap-3">
               {!isMobile ? (
                 <button
@@ -254,7 +254,7 @@ export function AdminShell({
       </div>
 
       {isMobile && tab !== "builder" ? (
-        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[var(--cf-secondary)]/95 backdrop-blur">
+        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-sidebar/95 backdrop-blur">
           <div className="mx-auto grid max-w-xl grid-cols-5 px-2 py-2">
             <button
               type="button"
@@ -318,10 +318,10 @@ export function AdminShell({
           onClick={() => setMobileMoreOpen(false)}
         >
           <div
-            className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[var(--cf-secondary)] shadow-2xl"
+            className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-sidebar shadow-deep"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div className="text-sm font-semibold text-white">Menu</div>
               <button
                 type="button"

@@ -313,7 +313,7 @@ export async function getHomepageContent(): Promise<HomepageContent> {
               phone: "",
               message: "",
               tooltip: "Chat with us!",
-              modalTitle: "Coachflow Acquisition",
+              modalTitle: "Iron Code",
               modalSubtitle: "Usually replies instantly",
               buttonText: "Start Chat",
               headerColorHex: "#25D366",
@@ -326,7 +326,7 @@ export async function getHomepageContent(): Promise<HomepageContent> {
             modalTitle:
               c.whatsapp?.modalTitle ??
               homepageDefaults.whatsapp?.modalTitle ??
-              "Coachflow Acquisition",
+              "Iron Code",
             modalSubtitle:
               c.whatsapp?.modalSubtitle ??
               homepageDefaults.whatsapp?.modalSubtitle ??
@@ -484,7 +484,7 @@ export async function getPublishedGlobalConfig(): Promise<HomepageContent> {
           phone: c.whatsapp?.phone ?? "",
           message: c.whatsapp?.message ?? "",
           tooltip: c.whatsapp?.tooltip ?? "Chat with us!",
-          modalTitle: c.whatsapp?.modalTitle ?? "Coachflow Acquisition",
+          modalTitle: c.whatsapp?.modalTitle ?? "Iron Code",
           modalSubtitle: c.whatsapp?.modalSubtitle ?? "Usually replies instantly",
           buttonText: c.whatsapp?.buttonText ?? "Start Chat",
           headerColorHex: c.whatsapp?.headerColorHex ?? "#25D366",

@@ -63,7 +63,7 @@ function validateCanonicalJson(value: unknown) {
   }
   const v = value as Record<string, any>;
   if (v.site?.designPreset && v.site.designPreset !== "landing_html_v1") {
-    return "Design preset must remain landing_html_v1 for the current Coachflow Acquisition landing.";
+    return "Design preset must remain landing_html_v1 for the current Iron Code landing.";
   }
   const sections = v.page?.sections;
   if (!Array.isArray(sections)) return "page.sections must be an array.";

@@ -15,8 +15,8 @@ export function SectionEditorModal({ open, section, onClose, onChange, onDelete 
 
   return (
     <div className="fixed inset-0 z-[1000] bg-black/60" role="dialog" aria-modal="true">
-      <div className="absolute inset-x-0 bottom-0 top-0 flex flex-col bg-[var(--cf-surface)]">
-        <div className="flex items-center justify-between border-b border-white/10 bg-[var(--cf-secondary)] px-4 py-3">
+      <div className="absolute inset-x-0 bottom-0 top-0 flex flex-col bg-background">
+        <div className="flex items-center justify-between border-b border-border bg-sidebar px-4 py-3">
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold text-white">Section</div>
             <div className="mt-0.5 truncate text-xs text-white/50">

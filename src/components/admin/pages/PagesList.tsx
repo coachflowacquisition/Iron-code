@@ -16,7 +16,7 @@ export function PagesList({ pages, selectedId, onSelect }: Props) {
           type="button"
           className={
             selectedId === p.id
-              ? "group w-full rounded-2xl border border-[var(--cf-accent)]/35 bg-[var(--cf-accent)]/10 px-3 py-3 text-left"
+              ? "group w-full rounded-2xl border border-primary/35 bg-primary/10 px-3 py-3 text-left"
               : "group w-full rounded-2xl border border-white/10 bg-white/0 px-3 py-3 text-left hover:bg-white/5"
           }
           onClick={() => onSelect(p.id)}

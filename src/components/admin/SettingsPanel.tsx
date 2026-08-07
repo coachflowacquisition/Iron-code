@@ -368,8 +368,8 @@ export function SettingsPanel({ supabase }: Props) {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Settings</h1>
-          <p className="mt-1 text-sm text-white/60">
+          <h1 className="font-display text-2xl font-bold text-foreground">Settings</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
             Manage your branding, theme, and system integrations.
           </p>
         </div>
@@ -396,14 +396,14 @@ export function SettingsPanel({ supabase }: Props) {
       )}
 
       {!settingsLoaded ? (
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-12 text-center text-sm text-white/40">
+        <div className="rounded-2xl border border-border bg-card p-12 text-center text-sm text-muted-foreground">
           Fetching settings...
         </div>
       ) : (
         <div className="flex flex-col gap-6">
           {/* Brand Section */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-            <h2 className="mb-4 text-lg font-semibold text-white">Brand</h2>
+          <div className="rounded-2xl border border-border bg-card p-6">
+            <h2 className="mb-4 text-lg font-semibold text-foreground">Brand</h2>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <Select
                 label="Header: Show brand icon"
@@ -424,16 +424,16 @@ export function SettingsPanel({ supabase }: Props) {
                 ]}
               />
             </div>
-            <p className="mt-4 text-xs text-white/40 leading-relaxed">
+            <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
               When enabled, the brand logo asset will be displayed before the brand name
-              &quot;Coachflow Acquisition&quot; in the navigation and footer.
+              &quot;Iron Code&quot; in the navigation and footer.
             </p>
           </div>
 
           {/* Theme / Colors Section */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="rounded-2xl border border-border bg-card p-6">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-white">Theme / Colors</h2>
+              <h2 className="text-lg font-semibold text-foreground">Theme / Colors</h2>
               <Button variant="secondary" onClick={handleResetToClientPalette}>
                 Reset to original client palette
               </Button>
@@ -511,9 +511,9 @@ export function SettingsPanel({ supabase }: Props) {
           </div>
 
           {/* Typography Section */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="rounded-2xl border border-border bg-card p-6">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-white">Typography</h2>
+              <h2 className="text-lg font-semibold text-foreground">Typography</h2>
               <Button
                 variant="secondary"
                 onClick={() =>
@@ -559,7 +559,7 @@ export function SettingsPanel({ supabase }: Props) {
             </div>
 
             <div className="mt-8 space-y-4">
-              <div className="text-sm font-medium text-white/80">Typography Scale (Fluid)</div>
+              <div className="text-sm font-medium text-foreground">Typography Scale (Fluid)</div>
               {TYPOGRAPHY_TIERS.map((tier) => {
                 const scale = mergeTypographyScale(
                   theme?.typography?.scale || (defaultTheme as any)?.typography?.scale,
@@ -585,12 +585,12 @@ export function SettingsPanel({ supabase }: Props) {
                 return (
                   <div
                     key={tier.key}
-                    className="rounded-xl border border-white/5 bg-white/[0.02] p-4"
+                    className="rounded-xl border border-border bg-card p-4"
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <div className="text-sm font-medium text-white/60">{tier.label}</div>
+                      <div className="text-sm font-medium text-muted-foreground">{tier.label}</div>
                       {tier.minWidth && (
-                        <div className="text-[10px] uppercase tracking-wider text-white/20">
+                        <div className="text-[10px] uppercase tracking-wider text-muted-foreground/50">
                           {tier.minWidth}px+
                         </div>
                       )}
@@ -613,27 +613,27 @@ export function SettingsPanel({ supabase }: Props) {
           </div>
 
           {/* Email & Integrations Section */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-            <h2 className="mb-6 text-lg font-semibold text-white">Email & Notifications</h2>
+          <div className="rounded-2xl border border-border bg-card p-6">
+            <h2 className="mb-6 text-lg font-semibold text-foreground">Email & Notifications</h2>
 
             <div className="space-y-8">
               {/* Admin Email */}
               <div className="space-y-4">
-                <div className="text-sm font-medium text-white/80">Notification Delivery</div>
+                <div className="text-sm font-medium text-foreground">Notification Delivery</div>
                 <Input
                   label="Admin notification email"
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
                   placeholder="admin@yourdomain.com"
                 />
-                <p className="text-xs text-white/40">
+                <p className="text-xs text-muted-foreground">
                   Leads captured through the landing page will be sent to this address.
                 </p>
               </div>
 
               {/* Resend API Key */}
-              <div className="space-y-4 pt-4 border-t border-white/5">
-                <div className="text-sm font-medium text-white/80">Resend API Key</div>
+              <div className="space-y-4 pt-4 border-t border-border">
+                <div className="text-sm font-medium text-foreground">Resend API Key</div>
                 <Input
                   label="API Key"
                   value={resendKeyDraft}
@@ -643,7 +643,7 @@ export function SettingsPanel({ supabase }: Props) {
                   autoComplete="off"
                 />
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-white/40">
+                  <span className="text-xs text-muted-foreground">
                     {resendMasked ? `Currently active: ${resendMasked}` : "No key configured"}
                   </span>
                   <Button
@@ -657,8 +657,8 @@ export function SettingsPanel({ supabase }: Props) {
               </div>
 
               {/* Resend Sender */}
-              <div className="space-y-4 pt-4 border-t border-white/5">
-                <div className="text-sm font-medium text-white/80">Verified Sender Email</div>
+              <div className="space-y-4 pt-4 border-t border-border">
+                <div className="text-sm font-medium text-foreground">Verified Sender Email</div>
                 <Input
                   label="Sender Address"
                   value={senderEmail}
