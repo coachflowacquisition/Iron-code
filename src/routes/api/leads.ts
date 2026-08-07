@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { Resend } from "resend";
-import { createServiceSupabaseClient } from "@/utils/supabase/serviceClient";
+import { createServiceSupabaseClient } from "@/lib/supabase/server";
 import { checkRateLimit, getRequestIp } from "@/utils/rateLimit";
 import { checkResendDomainVerification, validateSenderEmailBasic } from "@/utils/resendSender";
  
@@ -56,7 +56,7 @@ function jwtPayload(v: string) {
   const parts = t.split(".");
   if (parts.length !== 3) return null;
   try {
-    const json = Buffer.from(parts[1].replaceAll("-", "+").replaceAll("_", "/"), "base64").toString(
+    const json = Buffer.from((parts[1] || "").replaceAll("-", "+").replaceAll("_", "/"), "base64").toString(
       "utf8",
     );
     return JSON.parse(json) as { role?: unknown; iss?: unknown; ref?: unknown };
@@ -161,7 +161,7 @@ export const Route = createFileRoute("/api/leads")({
       }
 
       const requiredEnvMissing: string[] = [];
-      const supabaseUrl = nonEmpty(getEnv("VITE_SUPABASE_URL") || getEnv("NEXT_PUBLIC_SUPABASE_URL"));
+      const supabaseUrl = nonEmpty(getEnv("VITE_SUPABASE_URL"));
       const serviceRoleKey = nonEmpty(getEnv("SUPABASE_SERVICE_ROLE_KEY"));
 
       if (!supabaseUrl) {
@@ -362,12 +362,12 @@ export const Route = createFileRoute("/api/leads")({
         { status: 200, headers: { "Content-Type": "application/json" } },
       );
     } catch (e) {
-      if (e instanceof Error && e.message.includes("Missing NEXT_PUBLIC_SUPABASE_URL")) {
+      if (e instanceof Error && e.message.includes("Missing VITE_SUPABASE_URL")) {
         return new Response(
           JSON.stringify({
             ok: false,
             message: "Server misconfigured",
-            missing: ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
+            missing: ["VITE_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
           }),
           { status: 503, headers: { "Content-Type": "application/json" } },
         );

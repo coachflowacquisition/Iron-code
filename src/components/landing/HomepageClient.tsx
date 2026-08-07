@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { HomepageContent } from "@/content/homepage";
 import { homepageDefaults } from "@/content/homepage";
-import { createBrowserSupabaseClient } from "@/utils/supabase/browserClient";
+import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { WhatsAppWidget } from "@/components/landing/WhatsAppWidget";
 import { applyBuilderOverrides } from "@/utils/homepageBuilder";
 import { sanitizeContentStrings } from "@/utils/textSanitize";

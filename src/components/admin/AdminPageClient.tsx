@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { createBrowserSupabaseClient } from "@/utils/supabase/browserClient";
+import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import type { Tab, Lead } from "@/components/admin/types";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -81,7 +81,7 @@ export function AdminPageClient({ initialTab = "builder" }: Props) {
       if (!alive) return;
 
       if (!client) {
-        setConfigError("Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY");
+        setConfigError("Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY");
         setAuthStatus("signedOut");
         return;
       }

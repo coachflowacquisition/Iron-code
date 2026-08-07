@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
-import { createServiceSupabaseClient } from "@/utils/supabase/serviceClient";
+import { createServiceSupabaseClient } from "@/lib/supabase/server";
+import { serverEnv } from "@/lib/server-env";
 
 export const BOOTSTRAP_ADMIN_EMAIL = "mudasarimamofficial@gmail.com";
 
@@ -21,8 +22,8 @@ export async function requireAdmin(req: Request): Promise<AdminGate> {
   if (!token) return { ok: false, status: 401, message: "Missing auth token" };
 
   if (
-    !nonEmpty(process.env.NEXT_PUBLIC_SUPABASE_URL) ||
-    !nonEmpty(process.env.SUPABASE_SERVICE_ROLE_KEY)
+    !nonEmpty(serverEnv.VITE_SUPABASE_URL) ||
+    !nonEmpty(serverEnv.SUPABASE_SERVICE_ROLE_KEY)
   ) {
     return { ok: false, status: 503, message: "Server misconfigured" };
   }

@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { createServiceSupabaseClient } from "@/utils/supabase/serviceClient";
+import { createServiceSupabaseClient } from "@/lib/supabase/server";
 import { adminJsonError, requireAdmin } from "@/utils/adminApi";
 
 const schema = z.object({
