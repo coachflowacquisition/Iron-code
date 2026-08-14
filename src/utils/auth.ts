@@ -1,13 +1,16 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 
-export const BOOTSTRAP_ADMIN_EMAIL = "mudasarimamofficial@gmail.com";
+export const BOOTSTRAP_ADMIN_EMAILS = [
+  "mudasarimamofficial@gmail.com",
+  "ironcodeofficial@gmail.com",
+];
 
 export function normEmail(v: string | null | undefined) {
   return (v || "").trim().toLowerCase();
 }
 
 export function isBootstrapAdmin(v: string | null | undefined) {
-  return normEmail(v) === BOOTSTRAP_ADMIN_EMAIL;
+  return BOOTSTRAP_ADMIN_EMAILS.includes(normEmail(v));
 }
 
 export async function resolveAdminStatus(

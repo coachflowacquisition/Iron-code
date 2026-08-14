@@ -425,8 +425,8 @@ export function SettingsPanel({ supabase }: Props) {
               />
             </div>
             <p className="mt-4 text-xs text-muted-foreground leading-relaxed">
-              When enabled, the brand logo asset will be displayed before the brand name
-              &quot;Iron Code&quot; in the navigation and footer.
+              When enabled, the brand logo asset will be displayed before the brand name &quot;Iron
+              Code&quot; in the navigation and footer.
             </p>
           </div>
 
@@ -583,10 +583,7 @@ export function SettingsPanel({ supabase }: Props) {
                 };
 
                 return (
-                  <div
-                    key={tier.key}
-                    className="rounded-xl border border-border bg-card p-4"
-                  >
+                  <div key={tier.key} className="rounded-xl border border-border bg-card p-4">
                     <div className="flex items-center justify-between mb-3">
                       <div className="text-sm font-medium text-muted-foreground">{tier.label}</div>
                       {tier.minWidth && (
@@ -595,7 +592,7 @@ export function SettingsPanel({ supabase }: Props) {
                         </div>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                       {TYPOGRAPHY_TOKENS.map((token) => (
                         <Input
                           key={token.key}

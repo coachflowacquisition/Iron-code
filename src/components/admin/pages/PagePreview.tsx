@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Select } from "@/components/admin/ui/Select";
 import { normalizeSlug, type PageSection } from "@/components/admin/pages/types";
-import { DirectLandingRenderer } from "@/components/landing/DirectLandingRenderer";
+import { IronCodePage } from "@/components/iron/IronCodePage";
 import { homepageDefaults } from "@/content/homepage";
 import { buildCmsPageHtml } from "@/utils/cmsPageHtml";
 
@@ -72,13 +72,7 @@ export function PagePreview({ slug, mode, onModeChange, sections }: Props) {
             transformOrigin: "top center",
           }}
         >
-          <DirectLandingRenderer
-            content={homepageDefaults}
-            cmsHtml={cmsHtml}
-            device={mode}
-            context="admin-preview"
-            className="h-full w-full"
-          />
+          <IronCodePage cmsData={homepageDefaults} cmsHtml={cmsHtml} />
         </div>
       </div>
     </div>

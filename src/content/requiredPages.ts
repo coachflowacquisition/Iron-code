@@ -63,8 +63,7 @@ export function getRequiredPageDefinition(
       title: "Privacy Policy",
       navLabel: "Privacy Policy",
       metaTitle: "Privacy Policy | Iron Code",
-      metaDescription:
-        "How Iron Code handles application, website, and communication data.",
+      metaDescription: "How Iron Code handles application, website, and communication data.",
       showInHeaderNav: false,
       showInFooterNav: true,
       status: "published",
@@ -130,8 +129,7 @@ export function getRequiredPageDefinition(
       title: "Terms of Service",
       navLabel: "Terms of Service",
       metaTitle: "Terms of Service | Iron Code",
-      metaDescription:
-        "Terms for using the Iron Code website and applying for service.",
+      metaDescription: "Terms for using the Iron Code website and applying for service.",
       showInHeaderNav: false,
       showInFooterNav: true,
       status: "published",
@@ -196,8 +194,7 @@ export function getRequiredPageDefinition(
     title: "Contact",
     navLabel: "Contact",
     metaTitle: "Contact | Iron Code",
-    metaDescription:
-      "Contact Iron Code or apply for a client acquisition conversation.",
+    metaDescription: "Contact Iron Code or apply for a client acquisition conversation.",
     showInHeaderNav: false,
     showInFooterNav: true,
     status: "published",

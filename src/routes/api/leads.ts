@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { Resend } from "resend";
 import { createServiceSupabaseClient } from "@/lib/supabase/server";
+import { serverEnv } from "@/lib/server-env";
 import { checkRateLimit, getRequestIp } from "@/utils/rateLimit";
 import { checkResendDomainVerification, validateSenderEmailBasic } from "@/utils/resendSender";
- 
 
 const legacySchema = z.object({
   name: z.string().min(2).max(120),
@@ -17,6 +17,19 @@ const legacySchema = z.object({
   company: z.string().nullable().optional(),
 });
 
+const ironCodeSchema = z.object({
+  name: z.string().min(2).max(120),
+  email: z.string().email(),
+  phone: z.string().min(6).max(30),
+  country: z.string().min(2),
+  age: z.coerce.number(),
+  occupation: z.string().min(2),
+  challenge: z.string().min(20),
+  goal: z.string().min(20),
+  why: z.string().min(20),
+  commitment: z.literal(true),
+});
+
 const htmlSchema = z.object({
   first_name: z.string().min(1).max(120),
   last_name: z.string().min(1).max(120),
@@ -27,7 +40,7 @@ const htmlSchema = z.object({
   company: z.string().nullable().optional(),
 });
 
-const schema = z.union([legacySchema, htmlSchema]);
+const schema = z.union([legacySchema, ironCodeSchema, htmlSchema]);
 
 function escapeHtml(v: string) {
   return v
@@ -56,9 +69,10 @@ function jwtPayload(v: string) {
   const parts = t.split(".");
   if (parts.length !== 3) return null;
   try {
-    const json = Buffer.from((parts[1] || "").replaceAll("-", "+").replaceAll("_", "/"), "base64").toString(
-      "utf8",
-    );
+    const json = Buffer.from(
+      (parts[1] || "").replaceAll("-", "+").replaceAll("_", "/"),
+      "base64",
+    ).toString("utf8");
     return JSON.parse(json) as { role?: unknown; iss?: unknown; ref?: unknown };
   } catch {
     return null;
@@ -105,33 +119,54 @@ function supabaseRefFromIss(iss: string | null) {
 export const Route = createFileRoute("/api/leads")({
   server: {
     handlers: {
-  POST: async ({ request }) => {
-    try {
-      const getEnv = (name: string) => process.env[name];
-      const ip = getRequestIp(request);
-      const rl = checkRateLimit(`lead:${ip}`, 5, 60_000);
-      if (!rl.allowed) {
-        return new Response(
-          JSON.stringify({ ok: false, message: "Too many requests" }),
-          { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds), "Content-Type": "application/json" } }
-        );
-      }
+      POST: async ({ request }) => {
+        try {
+          const ip = getRequestIp(request);
+          const rl = checkRateLimit(`lead:${ip}`, 5, 60_000);
+          if (!rl.allowed) {
+            return new Response(JSON.stringify({ ok: false, message: "Too many requests" }), {
+              status: 429,
+              headers: {
+                "Retry-After": String(rl.retryAfterSeconds),
+                "Content-Type": "application/json",
+              },
+            });
+          }
 
-      let json: unknown;
-      try {
-        json = await request.json();
-      } catch {
-        return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), { status: 400, headers: { "Content-Type": "application/json" } });
-      }
-      
-      const parsed = schema.safeParse(json);
-      if (!parsed.success) {
-        return new Response(JSON.stringify({ ok: false, message: "Invalid form submission" }), { status: 400, headers: { "Content-Type": "application/json" } });
-      }
+          let json: unknown;
+          try {
+            json = await request.json();
+          } catch {
+            return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
 
-      const sanitized =
-        "name" in parsed.data
-          ? {
+          const parsed = schema.safeParse(json);
+          if (!parsed.success) {
+            return new Response(JSON.stringify({ ok: false, message: "Invalid form submission" }), {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+
+          let sanitized: any = {};
+          if ("commitment" in parsed.data) {
+            // Iron Code Form
+            sanitized = {
+              name: parsed.data.name.trim(),
+              email: parsed.data.email.trim(),
+              phone: parsed.data.phone.trim(),
+              business_type: parsed.data.occupation.trim(),
+              revenue: null,
+              selected_tier: null,
+              company: null,
+              message: `Country: ${parsed.data.country.trim()}\nAge: ${parsed.data.age}\n\nChallenge:\n${parsed.data.challenge.trim()}\n\nGoal:\n${parsed.data.goal.trim()}\n\nWhy Now:\n${parsed.data.why.trim()}\n\nCommitted: Yes`,
+            };
+          } else if ("name" in parsed.data) {
+            // Legacy Form
+            sanitized = {
               name: parsed.data.name.trim(),
               email: parsed.data.email.trim(),
               phone: parsed.data.phone?.trim() || null,
@@ -140,8 +175,10 @@ export const Route = createFileRoute("/api/leads")({
               message: parsed.data.message?.trim() || null,
               selected_tier: parsed.data.selected_tier?.trim() || null,
               company: parsed.data.company?.trim() || null,
-            }
-          : {
+            };
+          } else {
+            // HTML Form
+            sanitized = {
               name: `${parsed.data.first_name.trim()} ${parsed.data.last_name.trim()}`.trim(),
               email: parsed.data.email.trim(),
               phone: null,
@@ -151,157 +188,168 @@ export const Route = createFileRoute("/api/leads")({
               selected_tier: parsed.data.selected_tier?.trim() || null,
               company: parsed.data.company?.trim() || null,
             };
+          }
 
-      if (!sanitized.name || !sanitized.email) {
-        return new Response(JSON.stringify({ ok: false, message: "Invalid form submission" }), { status: 400, headers: { "Content-Type": "application/json" } });
-      }
+          if (!sanitized.name || !sanitized.email) {
+            return new Response(JSON.stringify({ ok: false, message: "Invalid form submission" }), {
+              status: 400,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
 
-      if (sanitized.company && sanitized.company.length > 0) {
-        return new Response(JSON.stringify({ ok: true, skipped: true }), { status: 200, headers: { "Content-Type": "application/json" } });
-      }
+          if (sanitized.company && sanitized.company.length > 0) {
+            return new Response(JSON.stringify({ ok: true, skipped: true }), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
 
-      const requiredEnvMissing: string[] = [];
-      const supabaseUrl = nonEmpty(getEnv("VITE_SUPABASE_URL"));
-      const serviceRoleKey = nonEmpty(getEnv("SUPABASE_SERVICE_ROLE_KEY"));
+          const requiredEnvMissing: string[] = [];
+          const supabaseUrl = nonEmpty(serverEnv.VITE_SUPABASE_URL);
+          const serviceRoleKey = nonEmpty(serverEnv.SUPABASE_SERVICE_ROLE_KEY);
 
-      if (!supabaseUrl) {
-        requiredEnvMissing.push("VITE_SUPABASE_URL");
-      }
-      
-      const serviceRole = serviceRoleKey ? jwtRole(serviceRoleKey) : null;
-      if (
-        !serviceRoleKey ||
-        !looksLikeSupabaseJwt(serviceRoleKey) ||
-        serviceRole !== "service_role"
-      ) {
-        requiredEnvMissing.push("SUPABASE_SERVICE_ROLE_KEY");
-      }
-      
-      const urlRef = supabaseRefFromUrl(supabaseUrl);
-      const svcRef = serviceRoleKey
-        ? jwtRef(serviceRoleKey) || supabaseRefFromIss(jwtIss(serviceRoleKey))
-        : null;
-      const serviceRoleMatchesUrl = Boolean(urlRef && svcRef && urlRef === svcRef);
-      
-      if (requiredEnvMissing.length) {
-        return new Response(
-          JSON.stringify({
-            ok: false,
-            message: "Server misconfigured",
-            missing: requiredEnvMissing,
-            supabaseKeyRole: serviceRole,
-            supabaseKeyMatchesUrl: serviceRoleMatchesUrl,
-          }),
-          { status: 503, headers: { "Content-Type": "application/json" } },
-        );
-      }
+          if (!supabaseUrl) {
+            requiredEnvMissing.push("VITE_SUPABASE_URL");
+          }
 
-      const supabase = createServiceSupabaseClient();
-      let emailStatus: "sent" | "skipped" = "skipped";
-      let emailSkipReason: string | null = null;
-      let slackSkipReason: string | null = null;
+          const serviceRole = serviceRoleKey ? jwtRole(serviceRoleKey) : null;
+          if (
+            !serviceRoleKey ||
+            !looksLikeSupabaseJwt(serviceRoleKey) ||
+            serviceRole !== "service_role"
+          ) {
+            requiredEnvMissing.push("SUPABASE_SERVICE_ROLE_KEY");
+          }
 
-      const leadPayload = {
-        name: sanitized.name,
-        email: sanitized.email,
-        phone: sanitized.phone,
-        business_type: sanitized.business_type,
-        revenue: sanitized.revenue,
-        message: sanitized.message,
-        selected_tier: sanitized.selected_tier,
-      };
+          const urlRef = supabaseRefFromUrl(supabaseUrl);
+          const svcRef = serviceRoleKey
+            ? jwtRef(serviceRoleKey) || supabaseRefFromIss(jwtIss(serviceRoleKey))
+            : null;
+          const serviceRoleMatchesUrl = Boolean(urlRef && svcRef && urlRef === svcRef);
 
-      let {
-        data: lead,
-        error: insertError,
-        status: insertStatus,
-      } = await supabase.from("leads").insert(leadPayload).select("id, created_at").single();
+          if (requiredEnvMissing.length) {
+            return new Response(
+              JSON.stringify({
+                ok: false,
+                message: "Server misconfigured",
+                missing: requiredEnvMissing,
+                supabaseKeyRole: serviceRole,
+                supabaseKeyMatchesUrl: serviceRoleMatchesUrl,
+              }),
+              { status: 503, headers: { "Content-Type": "application/json" } },
+            );
+          }
 
-      if (insertError && /selected_tier|schema cache|column/i.test(insertError.message || "")) {
-        const fallbackPayload = {
-          ...leadPayload,
-          business_type: leadPayload.business_type || leadPayload.selected_tier,
-        } as Omit<typeof leadPayload, "selected_tier"> & { selected_tier?: string | null };
-        delete fallbackPayload.selected_tier;
-        const fallback = await supabase
-          .from("leads")
-          .insert(fallbackPayload)
-          .select("id, created_at")
-          .single();
-        lead = fallback.data;
-        insertError = fallback.error;
-        insertStatus = fallback.status;
-      }
+          const supabase = createServiceSupabaseClient();
+          let emailStatus: "sent" | "skipped" = "skipped";
+          let emailSkipReason: string | null = null;
+          let slackSkipReason: string | null = null;
 
-      if (insertError || !lead) {
-        const msg = (insertError?.message || "").toLowerCase();
-        if (msg.includes("null value") && msg.includes("phone")) {
-          return new Response(
-            JSON.stringify({
-              ok: false,
-              message: "Database schema mismatch",
-              detail: "leads.phone is NOT NULL in your database but the form has no phone field.",
-              action: "Run: alter table public.leads alter column phone drop not null;",
-            }),
-            { status: 409, headers: { "Content-Type": "application/json" } },
-          );
-        }
-        if (insertStatus === 401 || insertStatus === 403) {
-          return new Response(
-            JSON.stringify({
-              ok: false,
-              message: "Server misconfigured",
-              missing: ["SUPABASE_SERVICE_ROLE_KEY"],
-              supabaseKeyRole: serviceRole,
-              supabaseKeyMatchesUrl: serviceRoleMatchesUrl,
-            }),
-            { status: 503, headers: { "Content-Type": "application/json" } },
-          );
-        }
+          const leadPayload = {
+            name: sanitized.name,
+            email: sanitized.email,
+            phone: sanitized.phone,
+            business_type: sanitized.business_type,
+            revenue: sanitized.revenue,
+            message: sanitized.message,
+            selected_tier: sanitized.selected_tier,
+          };
 
-        return new Response(
-          JSON.stringify({
-            ok: false,
-            message: "Failed to save lead",
-            status: insertStatus || 500,
-          }),
-          { status: 500, headers: { "Content-Type": "application/json" } },
-        );
-      }
+          let {
+            data: lead,
+            error: insertError,
+            status: insertStatus,
+          } = await supabase.from("leads").insert(leadPayload).select("id, created_at").single();
 
-      const { data: settings } = await supabase
-        .from("settings")
-        .select("admin_email, resend_from_email")
-        .eq("id", 1)
-        .maybeSingle();
+          if (insertError && /selected_tier|schema cache|column/i.test(insertError.message || "")) {
+            const fallbackPayload = {
+              ...leadPayload,
+              business_type: leadPayload.business_type || leadPayload.selected_tier,
+            } as Omit<typeof leadPayload, "selected_tier"> & { selected_tier?: string | null };
+            delete fallbackPayload.selected_tier;
+            const fallback = await supabase
+              .from("leads")
+              .insert(fallbackPayload)
+              .select("id, created_at")
+              .single();
+            lead = fallback.data;
+            insertError = fallback.error;
+            insertStatus = fallback.status;
+          }
 
-      const { data: secretSettings } = await supabase
-        .from("secret_settings")
-        .select("resend_api_key")
-        .eq("id", 1)
-        .maybeSingle();
+          if (insertError || !lead) {
+            const msg = (insertError?.message || "").toLowerCase();
+            if (msg.includes("null value") && msg.includes("phone")) {
+              return new Response(
+                JSON.stringify({
+                  ok: false,
+                  message: "Database schema mismatch",
+                  detail:
+                    "leads.phone is NOT NULL in your database but the form has no phone field.",
+                  action: "Run: alter table public.leads alter column phone drop not null;",
+                }),
+                { status: 409, headers: { "Content-Type": "application/json" } },
+              );
+            }
+            if (insertStatus === 401 || insertStatus === 403) {
+              return new Response(
+                JSON.stringify({
+                  ok: false,
+                  message: "Server misconfigured",
+                  missing: ["SUPABASE_SERVICE_ROLE_KEY"],
+                  supabaseKeyRole: serviceRole,
+                  supabaseKeyMatchesUrl: serviceRoleMatchesUrl,
+                }),
+                { status: 503, headers: { "Content-Type": "application/json" } },
+              );
+            }
 
-      const toEmail = nonEmpty(settings?.admin_email) || nonEmpty(getEnv("ADMIN_NOTIFICATION_EMAIL"));
-      const resendKey =
-        nonEmpty((secretSettings as any)?.resend_api_key) || nonEmpty(getEnv("RESEND_API_KEY"));
-      const configuredFromEmail = nonEmpty((settings as any)?.resend_from_email);
-      const envFromEmail = nonEmpty(getEnv("RESEND_FROM_EMAIL"));
-      const candidateFromEmail = configuredFromEmail || envFromEmail;
-      const senderBasic = validateSenderEmailBasic(candidateFromEmail || "");
-      const senderDomainStatus =
-        resendKey && senderBasic.ok && senderBasic.domain
-          ? await checkResendDomainVerification(resendKey, senderBasic.domain)
-          : null;
-      const canSendFrom =
-        Boolean(candidateFromEmail) &&
-        senderBasic.ok &&
-        (senderDomainStatus?.status ? senderDomainStatus.status === "verified" : Boolean(resendKey));
+            return new Response(
+              JSON.stringify({
+                ok: false,
+                message: "Failed to save lead",
+                status: insertStatus || 500,
+              }),
+              { status: 500, headers: { "Content-Type": "application/json" } },
+            );
+          }
 
-      if (toEmail && resendKey && canSendFrom && candidateFromEmail) {
-        try {
-          const resend = new Resend(resendKey);
-          const subject = `New Lead Alert — ${sanitized.name}`;
-          const html = `
+          const { data: settings } = await supabase
+            .from("settings")
+            .select("admin_email, resend_from_email")
+            .eq("id", 1)
+            .maybeSingle();
+
+          const { data: secretSettings } = await supabase
+            .from("secret_settings")
+            .select("resend_api_key")
+            .eq("id", 1)
+            .maybeSingle();
+
+          const toEmail =
+            nonEmpty(settings?.admin_email) || nonEmpty(process.env.ADMIN_NOTIFICATION_EMAIL);
+          const resendKey =
+            nonEmpty((secretSettings as any)?.resend_api_key) || nonEmpty(serverEnv.RESEND_API_KEY);
+          const configuredFromEmail = nonEmpty((settings as any)?.resend_from_email);
+          const envFromEmail = nonEmpty(process.env.RESEND_FROM_EMAIL);
+          const candidateFromEmail = configuredFromEmail || envFromEmail;
+          const senderBasic = validateSenderEmailBasic(candidateFromEmail || "");
+          const senderDomainStatus =
+            resendKey && senderBasic.ok && senderBasic.domain
+              ? await checkResendDomainVerification(resendKey, senderBasic.domain)
+              : null;
+          const canSendFrom =
+            Boolean(candidateFromEmail) &&
+            senderBasic.ok &&
+            (senderDomainStatus?.status
+              ? senderDomainStatus.status === "verified"
+              : Boolean(resendKey));
+
+          if (toEmail && resendKey && canSendFrom && candidateFromEmail) {
+            try {
+              const resend = new Resend(resendKey);
+              const subject = `New Lead Alert — ${sanitized.name}`;
+              const html = `
             <div style="font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5">
               <h2 style="margin:0 0 12px">New Lead Alert</h2>
               <p style="margin:0 0 12px">A new lead was submitted on Iron Code.</p>
@@ -318,64 +366,67 @@ export const Route = createFileRoute("/api/leads")({
             </div>
           `;
 
-          await resend.emails.send({
-            from: candidateFromEmail,
-            to: toEmail,
-            subject,
-            html,
-          });
-          emailStatus = "sent";
+              await resend.emails.send({
+                from: candidateFromEmail,
+                to: toEmail,
+                subject,
+                html,
+              });
+              emailStatus = "sent";
+            } catch (e) {
+              console.error("Failed to send lead email notification", e);
+              emailSkipReason = "send_failed";
+            }
+          } else {
+            if (!toEmail) {
+              emailSkipReason = "missing_to_email";
+            } else if (!resendKey) {
+              emailSkipReason = "resend_not_configured";
+            } else if (!candidateFromEmail) {
+              emailSkipReason = "missing_from_email";
+            } else if (!senderBasic.ok) {
+              emailSkipReason = "invalid_sender_email";
+            } else if (senderDomainStatus && senderDomainStatus.status !== "verified") {
+              emailSkipReason = "sender_domain_not_verified";
+            } else {
+              emailSkipReason = "resend_not_configured";
+            }
+          }
+
+          slackSkipReason = "disabled";
+
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              leadId: lead.id,
+              email: { status: emailStatus, reason: emailSkipReason },
+              slackSkipped: true,
+              slack: { status: "skipped", reason: slackSkipReason },
+              config: {
+                notificationsToEmail: Boolean(toEmail),
+                resendConfigured: Boolean(resendKey && candidateFromEmail),
+              },
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          );
         } catch (e) {
-          console.error("Failed to send lead email notification", e);
-          emailSkipReason = "send_failed";
+          if (e instanceof Error && e.message.includes("Missing VITE_SUPABASE_URL")) {
+            return new Response(
+              JSON.stringify({
+                ok: false,
+                message: "Server misconfigured",
+                missing: ["VITE_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
+              }),
+              { status: 503, headers: { "Content-Type": "application/json" } },
+            );
+          }
+          console.error("Lead API unexpected error", e);
+          return new Response(JSON.stringify({ ok: false, message: "Unexpected error" }), {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          });
         }
-      } else {
-        if (!toEmail) {
-          emailSkipReason = "missing_to_email";
-        } else if (!resendKey) {
-          emailSkipReason = "resend_not_configured";
-        } else if (!candidateFromEmail) {
-          emailSkipReason = "missing_from_email";
-        } else if (!senderBasic.ok) {
-          emailSkipReason = "invalid_sender_email";
-        } else if (senderDomainStatus && senderDomainStatus.status !== "verified") {
-          emailSkipReason = "sender_domain_not_verified";
-        } else {
-          emailSkipReason = "resend_not_configured";
-        }
-      }
-
-      slackSkipReason = "disabled";
-
-      return new Response(
-        JSON.stringify({
-          ok: true,
-          leadId: lead.id,
-          email: { status: emailStatus, reason: emailSkipReason },
-          slackSkipped: true,
-          slack: { status: "skipped", reason: slackSkipReason },
-          config: {
-            notificationsToEmail: Boolean(toEmail),
-            resendConfigured: Boolean(resendKey && candidateFromEmail),
-          },
-        }),
-        { status: 200, headers: { "Content-Type": "application/json" } },
-      );
-    } catch (e) {
-      if (e instanceof Error && e.message.includes("Missing VITE_SUPABASE_URL")) {
-        return new Response(
-          JSON.stringify({
-            ok: false,
-            message: "Server misconfigured",
-            missing: ["VITE_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
-          }),
-          { status: 503, headers: { "Content-Type": "application/json" } },
-        );
-      }
-      console.error("Lead API unexpected error", e);
-      return new Response(JSON.stringify({ ok: false, message: "Unexpected error" }), { status: 500, headers: { "Content-Type": "application/json" } });
-    }
+      },
+    },
   },
-    }
-  }
 });

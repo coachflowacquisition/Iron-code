@@ -1,4 +1,5 @@
-import { createClient } from "@supabase/supabase-js";
+import { supabase as browserClient } from "@/lib/supabase/client";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { homepageDefaults, type HomepageContent } from "@/content/homepage";
 import { sanitizeContentStrings } from "@/utils/textSanitize";
 import { mergePageSectionsWithDefaults } from "@/utils/homepageSections";
@@ -8,6 +9,13 @@ import { normalizePublicSocialLinks, publicSocialSources } from "@/utils/socialL
 
 import { env } from "@/lib/env";
 
+function getClient() {
+  if (typeof document === "undefined") {
+    return createServerSupabaseClient();
+  }
+  return browserClient;
+}
+
 export async function getHomepageContent(): Promise<HomepageContent> {
   const url = env.VITE_SUPABASE_URL;
   const anonKey = env.VITE_SUPABASE_ANON_KEY;
@@ -15,9 +23,8 @@ export async function getHomepageContent(): Promise<HomepageContent> {
   if (!url || !anonKey) return homepageDefaults;
 
   try {
-    const supabase = createClient(url, anonKey, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    });
+    const supabase = getClient();
+    if (!supabase) return homepageDefaults;
     const { data, error } = await supabase
       .from("homepage_content")
       .select("content")
@@ -324,9 +331,7 @@ export async function getHomepageContent(): Promise<HomepageContent> {
             message: c.whatsapp?.message ?? homepageDefaults.whatsapp?.message ?? "",
             tooltip: c.whatsapp?.tooltip ?? homepageDefaults.whatsapp?.tooltip ?? "Chat with us!",
             modalTitle:
-              c.whatsapp?.modalTitle ??
-              homepageDefaults.whatsapp?.modalTitle ??
-              "Iron Code",
+              c.whatsapp?.modalTitle ?? homepageDefaults.whatsapp?.modalTitle ?? "Iron Code",
             modalSubtitle:
               c.whatsapp?.modalSubtitle ??
               homepageDefaults.whatsapp?.modalSubtitle ??
@@ -401,9 +406,8 @@ export async function getPublishedGlobalConfig(): Promise<HomepageContent> {
   if (!url || !anonKey) return homepageDefaults;
 
   try {
-    const supabase = createClient(url, anonKey, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    });
+    const supabase = getClient();
+    if (!supabase) return homepageDefaults;
     const { data, error } = await supabase
       .from("homepage_content")
       .select("content")

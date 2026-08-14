@@ -69,32 +69,11 @@ export const Route = createFileRoute("/")({
       ],
     };
   },
-  component: IronCodeLanding,
+  component: RouteComponent,
 });
+import { IronCodeLanding } from "@/components/iron/IronCodeLanding";
 
-function IronCodeLanding() {
+function RouteComponent() {
   const cmsData = Route.useLoaderData();
-
-  return (
-    <div className="min-h-screen bg-carbon text-foreground">
-      <Nav cmsData={cmsData} />
-      <main>
-        <Hero cmsData={cmsData} />
-        <Reality cmsData={cmsData} />
-        <TheCode cmsData={cmsData} />
-        <Framework cmsData={cmsData} />
-        <Pillars cmsData={cmsData} />
-        <Program cmsData={cmsData} />
-        <Results cmsData={cmsData} />
-        <Testimonials cmsData={cmsData} />
-        <Coach cmsData={cmsData} />
-        <Pricing cmsData={cmsData} />
-        <FAQ cmsData={cmsData} />
-        <Process cmsData={cmsData} />
-        <ApplicationForm cmsData={cmsData} />
-        <FinalCTA cmsData={cmsData} />
-      </main>
-      <Footer cmsData={cmsData} />
-    </div>
-  );
+  return <IronCodeLanding cmsData={cmsData} />;
 }

@@ -202,7 +202,7 @@ export function MediaPanel({ supabase }: Props) {
       ) : null}
 
       <div className="grid gap-4 rounded-2xl border border-border bg-card p-4 lg:grid-cols-[240px_1fr]">
-        <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:flex-col lg:gap-3">
           <div className="rounded-xl border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
             Bucket: <span className="font-semibold text-foreground">assets</span>
           </div>
@@ -274,8 +274,12 @@ export function MediaPanel({ supabase }: Props) {
                 </div>
                 <div className="space-y-3 p-3">
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-semibold text-foreground">{asset.name}</div>
-                    <div className="mt-1 break-all text-[11px] text-muted-foreground">{asset.path}</div>
+                    <div className="truncate text-sm font-semibold text-foreground">
+                      {asset.name}
+                    </div>
+                    <div className="mt-1 break-all text-[11px] text-muted-foreground">
+                      {asset.path}
+                    </div>
                   </div>
                   {asset.inUse ? (
                     <div className="inline-flex rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 text-[11px] font-semibold text-amber-200">

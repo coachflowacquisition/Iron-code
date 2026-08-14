@@ -103,12 +103,18 @@ async function handlePost(request: Request) {
   try {
     json = await request.json();
   } catch {
-    return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), { status: 400, headers: { "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 
   const parsed = actionSchema.safeParse(json);
   if (!parsed.success)
-    return new Response(JSON.stringify({ ok: false, message: "Invalid action" }), { status: 400, headers: { "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ ok: false, message: "Invalid action" }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
 
   try {
     const supabase = gate.supabase;
@@ -122,12 +128,18 @@ async function handlePost(request: Request) {
         { onConflict: "id" },
       );
       if (error) throw error;
-      return new Response(JSON.stringify({ ok: true, action: "save-draft" }), { status: 200, headers: { "Content-Type": "application/json" } });
+      return new Response(JSON.stringify({ ok: true, action: "save-draft" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
     if (parsed.data.action === "revert") {
       await clearDraft(supabase);
-      return new Response(JSON.stringify({ ok: true, action: "revert" }), { status: 200, headers: { "Content-Type": "application/json" } });
+      return new Response(JSON.stringify({ ok: true, action: "revert" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
     if (parsed.data.action === "restore-version") {
@@ -138,7 +150,10 @@ async function handlePost(request: Request) {
         .maybeSingle();
       if (error) throw error;
       if (!version?.content)
-        return new Response(JSON.stringify({ ok: false, message: "Version not found" }), { status: 404, headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify({ ok: false, message: "Version not found" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        });
 
       if (parsed.data.target === "published") {
         await snapshotPublished(supabase);
@@ -165,7 +180,10 @@ async function handlePost(request: Request) {
         );
         if (draftErr) throw draftErr;
       }
-      return new Response(JSON.stringify({ ok: true, action: "restore-version" }), { status: 200, headers: { "Content-Type": "application/json" } });
+      return new Response(JSON.stringify({ ok: true, action: "restore-version" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
     const content = parsed.data.content;
@@ -225,10 +243,10 @@ async function handlePost(request: Request) {
     const publishContent = content || draftRow?.content;
 
     if (!publishContent || !Object.keys(publishContent as Record<string, unknown>).length) {
-      return new Response(
-        JSON.stringify({ ok: false, message: "No draft content to publish" }),
-        { status: 400, headers: { "Content-Type": "application/json" } },
-      );
+      return new Response(JSON.stringify({ ok: false, message: "No draft content to publish" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
     await snapshotPublished(supabase, publishedRow?.content);
@@ -246,7 +264,10 @@ async function handlePost(request: Request) {
     );
   } catch (error) {
     return new Response(
-      JSON.stringify({ ok: false, message: error instanceof Error ? error.message : "Homepage action failed" }),
+      JSON.stringify({
+        ok: false,
+        message: error instanceof Error ? error.message : "Homepage action failed",
+      }),
       { status: 500, headers: { "Content-Type": "application/json" } },
     );
   }
@@ -255,85 +276,94 @@ async function handlePost(request: Request) {
 export const Route = createFileRoute("/api/admin/homepage")({
   server: {
     handlers: {
-  GET: async ({ request }) => {
-    const gate = await requireAdmin(request);
-    if (!gate.ok) return adminJsonError(gate);
+      GET: async ({ request }) => {
+        const gate = await requireAdmin(request);
+        if (!gate.ok) return adminJsonError(gate);
 
-    try {
-      const data = await readHomepage(gate.supabase);
-      const draftContent = data.draft?.content;
-      const publishedContent = data.published?.content;
-      const draftExists = hasContent(draftContent);
-      return new Response(
-        JSON.stringify({
-          ok: true,
-          ...data,
-          draftExists,
-          draftDiffersFromPublished:
-            draftExists && stableJson(draftContent) !== stableJson(publishedContent),
-          publishedUpdatedAt: data.published?.updated_at || null,
-          draftUpdatedAt: data.draft?.updated_at || null,
-          draftBasePublishedUpdatedAt: data.draft?.published_updated_at || null,
-        }),
-        { status: 200, headers: { "Content-Type": "application/json" } },
-      );
-    } catch (error) {
-      return new Response(
-        JSON.stringify({ ok: false, message: error instanceof Error ? error.message : "Failed to read homepage" }),
-        { status: 500, headers: { "Content-Type": "application/json" } },
-      );
-    }
-  },
-  POST: async ({ request }) => {
-    return handlePost(request);
-  },
-  PATCH: async ({ request }) => {
-    const gate = await requireAdmin(request);
-    if (!gate.ok) return adminJsonError(gate);
+        try {
+          const data = await readHomepage(gate.supabase);
+          const draftContent = data.draft?.content;
+          const publishedContent = data.published?.content;
+          const draftExists = hasContent(draftContent);
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              ...data,
+              draftExists,
+              draftDiffersFromPublished:
+                draftExists && stableJson(draftContent) !== stableJson(publishedContent),
+              publishedUpdatedAt: data.published?.updated_at || null,
+              draftUpdatedAt: data.draft?.updated_at || null,
+              draftBasePublishedUpdatedAt: data.draft?.published_updated_at || null,
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          );
+        } catch (error) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              message: error instanceof Error ? error.message : "Failed to read homepage",
+            }),
+            { status: 500, headers: { "Content-Type": "application/json" } },
+          );
+        }
+      },
+      POST: async ({ request }) => {
+        return handlePost(request);
+      },
+      PATCH: async ({ request }) => {
+        const gate = await requireAdmin(request);
+        if (!gate.ok) return adminJsonError(gate);
 
-    let json: unknown;
-    try {
-      json = await request.json();
-    } catch {
-      return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), { status: 400, headers: { "Content-Type": "application/json" } });
-    }
+        let json: unknown;
+        try {
+          json = await request.json();
+        } catch {
+          return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
 
-    const parsed = z
-      .object({
-        content: contentSchema,
-        publish: z.boolean().optional(),
-        publishedUpdatedAt: z.string().nullable().optional(),
-      })
-      .safeParse(json);
-    if (!parsed.success)
-      return new Response(JSON.stringify({ ok: false, message: "Invalid input" }), { status: 400, headers: { "Content-Type": "application/json" } });
+        const parsed = z
+          .object({
+            content: contentSchema,
+            publish: z.boolean().optional(),
+            publishedUpdatedAt: z.string().nullable().optional(),
+          })
+          .safeParse(json);
+        if (!parsed.success)
+          return new Response(JSON.stringify({ ok: false, message: "Invalid input" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json" },
+          });
 
-    if (parsed.data.publish) {
-      return handlePost(
-        new Request(request.url, {
-          method: "POST",
-          headers: request.headers,
-          body: JSON.stringify({
-            action: "publish",
-            content: parsed.data.content,
-            publishedUpdatedAt: parsed.data.publishedUpdatedAt,
+        if (parsed.data.publish) {
+          return handlePost(
+            new Request(request.url, {
+              method: "POST",
+              headers: request.headers,
+              body: JSON.stringify({
+                action: "publish",
+                content: parsed.data.content,
+                publishedUpdatedAt: parsed.data.publishedUpdatedAt,
+              }),
+            }),
+          );
+        }
+
+        return handlePost(
+          new Request(request.url, {
+            method: "POST",
+            headers: request.headers,
+            body: JSON.stringify({
+              action: "save-draft",
+              content: parsed.data.content,
+              publishedUpdatedAt: parsed.data.publishedUpdatedAt,
+            }),
           }),
-        }),
-      );
-    }
-
-    return handlePost(
-      new Request(request.url, {
-        method: "POST",
-        headers: request.headers,
-        body: JSON.stringify({
-          action: "save-draft",
-          content: parsed.data.content,
-          publishedUpdatedAt: parsed.data.publishedUpdatedAt,
-        }),
-      }),
-    );
-  }
-    }
-  }
+        );
+      },
+    },
+  },
 });

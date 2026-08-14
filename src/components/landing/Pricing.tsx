@@ -86,7 +86,7 @@ export function Pricing({ content, section }: Props) {
                 onClick={() => {
                   if (typeof window !== "undefined") {
                     window.dispatchEvent(
-                      new CustomEvent("coachflow:selected-tier", { detail: { tier: t.name } }),
+                      new CustomEvent("ironcode:selected-tier", { detail: { tier: t.name } }),
                     );
                   }
                 }}

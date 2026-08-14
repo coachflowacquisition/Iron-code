@@ -96,81 +96,105 @@ async function ensureRequiredPages(supabase: any) {
 export const Route = createFileRoute("/api/admin/pages/")({
   server: {
     handlers: {
-  GET: async ({ request }) => {
-    const gate = await requireAdmin(request);
-    if (!gate.ok) return adminJsonError(gate);
+      GET: async ({ request }) => {
+        const gate = await requireAdmin(request);
+        if (!gate.ok) return adminJsonError(gate);
 
-    try {
-      await ensureRequiredPages(gate.supabase);
-    } catch (error) {
-      return new Response(
-        JSON.stringify({
-          ok: false,
-          message: error instanceof Error ? error.message : "Failed to ensure required pages",
-        }),
-        { status: 500, headers: { "Content-Type": "application/json" } },
-      );
-    }
+        try {
+          await ensureRequiredPages(gate.supabase);
+        } catch (error) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              message: error instanceof Error ? error.message : "Failed to ensure required pages",
+            }),
+            { status: 500, headers: { "Content-Type": "application/json" } },
+          );
+        }
 
-    const { data, error } = await gate.supabase
-      .from("site_pages")
-      .select(
-        "id, slug, title, nav_label, show_in_header_nav, show_in_footer_nav, status, meta_title, meta_description, draft_content, published_content, published_at, created_at, updated_at",
-      )
-      .order("updated_at", { ascending: false });
+        const { data, error } = await gate.supabase
+          .from("site_pages")
+          .select(
+            "id, slug, title, nav_label, show_in_header_nav, show_in_footer_nav, status, meta_title, meta_description, draft_content, published_content, published_at, created_at, updated_at",
+          )
+          .order("updated_at", { ascending: false });
 
-    if (error) return new Response(JSON.stringify({ ok: false, message: error.message }), { status: 500, headers: { "Content-Type": "application/json" } });
-    return new Response(JSON.stringify({ ok: true, pages: data || [] }), { status: 200, headers: { "Content-Type": "application/json" } });
+        if (error)
+          return new Response(JSON.stringify({ ok: false, message: error.message }), {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          });
+        return new Response(JSON.stringify({ ok: true, pages: data || [] }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      },
+      POST: async ({ request }) => {
+        const gate = await requireAdmin(request);
+        if (!gate.ok) return adminJsonError(gate);
+
+        let json: unknown;
+        try {
+          json = await request.json();
+        } catch {
+          return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+
+        const parsed = pageSchema.safeParse(json);
+        if (!parsed.success)
+          return new Response(JSON.stringify({ ok: false, message: "Invalid input" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json" },
+          });
+
+        const slug = normalizeSlug(parsed.data.slug);
+        if (!slug)
+          return new Response(JSON.stringify({ ok: false, message: "Invalid slug" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json" },
+          });
+
+        const content = parsed.data.content || {
+          sections: [
+            {
+              id: `rich_${Date.now()}`,
+              type: "rich_text",
+              enabled: true,
+              settings: { title: parsed.data.title, content: "" },
+            },
+          ],
+        };
+
+        const { data, error } = await gate.supabase
+          .from("site_pages")
+          .insert({
+            title: parsed.data.title.trim(),
+            slug,
+            nav_label: parsed.data.navLabel || null,
+            show_in_header_nav: Boolean(parsed.data.showInHeaderNav),
+            show_in_footer_nav: Boolean(parsed.data.showInFooterNav),
+            status: "draft",
+            meta_title: parsed.data.metaTitle || null,
+            meta_description: parsed.data.metaDescription || null,
+            draft_content: content,
+            published_content: content,
+          })
+          .select("id, slug")
+          .maybeSingle();
+
+        if (error)
+          return new Response(JSON.stringify({ ok: false, message: error.message }), {
+            status: 500,
+            headers: { "Content-Type": "application/json" },
+          });
+        return new Response(JSON.stringify({ ok: true, page: data }), {
+          status: 201,
+          headers: { "Content-Type": "application/json" },
+        });
+      },
+    },
   },
-  POST: async ({ request }) => {
-    const gate = await requireAdmin(request);
-    if (!gate.ok) return adminJsonError(gate);
-
-    let json: unknown;
-    try {
-      json = await request.json();
-    } catch {
-      return new Response(JSON.stringify({ ok: false, message: "Invalid JSON body" }), { status: 400, headers: { "Content-Type": "application/json" } });
-    }
-
-    const parsed = pageSchema.safeParse(json);
-    if (!parsed.success)
-      return new Response(JSON.stringify({ ok: false, message: "Invalid input" }), { status: 400, headers: { "Content-Type": "application/json" } });
-
-    const slug = normalizeSlug(parsed.data.slug);
-    if (!slug) return new Response(JSON.stringify({ ok: false, message: "Invalid slug" }), { status: 400, headers: { "Content-Type": "application/json" } });
-
-    const content = parsed.data.content || {
-      sections: [
-        {
-          id: `rich_${Date.now()}`,
-          type: "rich_text",
-          enabled: true,
-          settings: { title: parsed.data.title, content: "" },
-        },
-      ],
-    };
-
-    const { data, error } = await gate.supabase
-      .from("site_pages")
-      .insert({
-        title: parsed.data.title.trim(),
-        slug,
-        nav_label: parsed.data.navLabel || null,
-        show_in_header_nav: Boolean(parsed.data.showInHeaderNav),
-        show_in_footer_nav: Boolean(parsed.data.showInFooterNav),
-        status: "draft",
-        meta_title: parsed.data.metaTitle || null,
-        meta_description: parsed.data.metaDescription || null,
-        draft_content: content,
-        published_content: content,
-      })
-      .select("id, slug")
-      .maybeSingle();
-
-    if (error) return new Response(JSON.stringify({ ok: false, message: error.message }), { status: 500, headers: { "Content-Type": "application/json" } });
-    return new Response(JSON.stringify({ ok: true, page: data }), { status: 201, headers: { "Content-Type": "application/json" } });
-  }
-    }
-  }
 });

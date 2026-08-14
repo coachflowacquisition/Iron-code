@@ -361,10 +361,7 @@ export function mergeHomepageContent(
         phone: c.whatsapp?.phone ?? homepageDefaults.whatsapp?.phone ?? "",
         message: c.whatsapp?.message ?? homepageDefaults.whatsapp?.message ?? "",
         tooltip: c.whatsapp?.tooltip ?? homepageDefaults.whatsapp?.tooltip ?? "Chat with us!",
-        modalTitle:
-          c.whatsapp?.modalTitle ??
-          homepageDefaults.whatsapp?.modalTitle ??
-          "Iron Code",
+        modalTitle: c.whatsapp?.modalTitle ?? homepageDefaults.whatsapp?.modalTitle ?? "Iron Code",
         modalSubtitle:
           c.whatsapp?.modalSubtitle ??
           homepageDefaults.whatsapp?.modalSubtitle ??

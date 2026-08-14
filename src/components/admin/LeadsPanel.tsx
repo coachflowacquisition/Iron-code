@@ -114,10 +114,12 @@ export function LeadsPanel({
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="font-display text-2xl font-bold text-foreground">Leads</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Newest first. Click a row to view details.</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Newest first. Click a row to view details.
+          </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
           <Input
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
@@ -126,13 +128,18 @@ export function LeadsPanel({
           <select
             value={datePreset}
             onChange={(e) => onDatePresetChange(e.target.value as Props["datePreset"])}
-            className="h-11 rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="h-11 rounded-xl border border-border bg-card px-3 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 w-full sm:w-auto"
           >
             <option value="today">Today</option>
             <option value="last7">Last 7 days</option>
             <option value="all">All</option>
           </select>
-          <Button variant="secondary" className="h-12" onClick={onRefresh} disabled={leadsLoading}>
+          <Button
+            variant="secondary"
+            className="h-11 w-full sm:w-auto"
+            onClick={onRefresh}
+            disabled={leadsLoading}
+          >
             <RefreshCw className="mr-2 h-4 w-4" />
             Refresh
           </Button>
@@ -175,8 +182,8 @@ export function LeadsPanel({
 
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="overflow-hidden rounded-2xl border border-border bg-card">
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-left text-sm">
+          <div className="overflow-x-auto w-full">
+            <table className="min-w-max w-full text-left text-sm whitespace-nowrap">
               <thead className="border-b border-border bg-card text-xs uppercase tracking-wide text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3">
@@ -209,11 +216,7 @@ export function LeadsPanel({
                 {filtered.map((l) => (
                   <tr
                     key={l.id}
-                    className={
-                      selectedId === l.id
-                        ? "bg-primary/5"
-                        : "hover:bg-muted/50"
-                    }
+                    className={selectedId === l.id ? "bg-primary/5" : "hover:bg-muted/50"}
                   >
                     <td className="px-4 py-3">
                       <input
@@ -239,12 +242,8 @@ export function LeadsPanel({
                       </button>
                     </td>
                     <td className="px-4 py-3 text-card-foreground">{l.email}</td>
-                    <td className="px-4 py-3 text-card-foreground">
-                      {l.phone || "—"}
-                    </td>
-                    <td className="px-4 py-3 text-card-foreground">
-                      {selectedTier(l) || "—"}
-                    </td>
+                    <td className="px-4 py-3 text-card-foreground">{l.phone || "—"}</td>
+                    <td className="px-4 py-3 text-card-foreground">{selectedTier(l) || "—"}</td>
                     <td className="px-4 py-3">
                       <select
                         value={l.status}
@@ -258,9 +257,7 @@ export function LeadsPanel({
                         <option value="closed">closed</option>
                       </select>
                     </td>
-                    <td className="px-4 py-3 text-muted-foreground">
-                      {formatDate(l.created_at)}
-                    </td>
+                    <td className="px-4 py-3 text-muted-foreground">{formatDate(l.created_at)}</td>
                     <td className="px-4 py-3">
                       <button
                         type="button"

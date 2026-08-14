@@ -57,9 +57,7 @@ function sectionToHtml(section: PageSection, index: number) {
 export function buildCmsPageHtml({ slug, title, metaDescription, updatedAt, sections }: Args) {
   const defaults = pageDefaults(slug);
   const pageTitle = String(title || defaults.title || "Page").trim();
-  const intro = String(
-    metaDescription || defaults.metaDescription || "Iron Code",
-  ).trim();
+  const intro = String(metaDescription || defaults.metaDescription || "Iron Code").trim();
   const enabled = sections.filter((section) => section.enabled !== false);
   const body = enabled.map(sectionToHtml).filter(Boolean).join("\n");
 

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ApiLeadsRouteImport } from './routes/api/leads'
+import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as ApiAdminHomepageRouteImport } from './routes/api/admin/homepage'
 import { Route as ApiAdminMediaRouteImport } from './routes/api/admin/media'
 import { Route as ApiAdminResendKeyRouteImport } from './routes/api/admin/resend-key'
@@ -38,6 +39,11 @@ const AdminRoute = AdminRouteImport.update({
 const ApiLeadsRoute = ApiLeadsRouteImport.update({
   id: '/api/leads',
   path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PSlugRoute = PSlugRouteImport.update({
+  id: '/p/$slug',
+  path: '/p/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminHomepageRoute = ApiAdminHomepageRouteImport.update({
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/p/$slug': typeof PSlugRoute
   '/api/admin/homepage': typeof ApiAdminHomepageRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/resend-key': typeof ApiAdminResendKeyRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/p/$slug': typeof PSlugRoute
   '/api/admin/homepage': typeof ApiAdminHomepageRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/resend-key': typeof ApiAdminResendKeyRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/api/leads': typeof ApiLeadsRoute
+  '/p/$slug': typeof PSlugRoute
   '/api/admin/homepage': typeof ApiAdminHomepageRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/resend-key': typeof ApiAdminResendKeyRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/api/leads'
+    | '/p/$slug'
     | '/api/admin/homepage'
     | '/api/admin/media'
     | '/api/admin/resend-key'
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/api/leads'
+    | '/p/$slug'
     | '/api/admin/homepage'
     | '/api/admin/media'
     | '/api/admin/resend-key'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/api/leads'
+    | '/p/$slug'
     | '/api/admin/homepage'
     | '/api/admin/media'
     | '/api/admin/resend-key'
@@ -211,6 +223,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   ApiLeadsRoute: typeof ApiLeadsRoute
+  PSlugRoute: typeof PSlugRoute
   ApiAdminHomepageRoute: typeof ApiAdminHomepageRoute
   ApiAdminMediaRoute: typeof ApiAdminMediaRoute
   ApiAdminResendKeyRoute: typeof ApiAdminResendKeyRoute
@@ -246,6 +259,13 @@ declare module '@tanstack/react-router' {
       path: '/api/leads'
       fullPath: '/api/leads'
       preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/p/$slug': {
+      id: '/p/$slug'
+      path: '/p/$slug'
+      fullPath: '/p/$slug'
+      preLoaderRoute: typeof PSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/homepage': {
@@ -339,6 +359,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   ApiLeadsRoute: ApiLeadsRoute,
+  PSlugRoute: PSlugRoute,
   ApiAdminHomepageRoute: ApiAdminHomepageRoute,
   ApiAdminMediaRoute: ApiAdminMediaRoute,
   ApiAdminResendKeyRoute: ApiAdminResendKeyRoute,

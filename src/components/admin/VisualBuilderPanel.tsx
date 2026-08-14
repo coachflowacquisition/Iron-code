@@ -33,7 +33,7 @@ import { mergePageSectionsWithDefaults } from "@/utils/homepageSections";
 import { neutralizeLegacyProofContent } from "@/utils/homepageMerge";
 import { requestAdminRevalidate } from "@/utils/adminRevalidate";
 import { mergeTypographyScale } from "@/utils/typographyScale";
-import { DirectLandingRenderer } from "@/components/landing/DirectLandingRenderer";
+import { IronCodeLanding } from "@/components/iron/IronCodeLanding";
 import { sanitizeContentStrings } from "@/utils/textSanitize";
 import type { Tab } from "@/components/admin/types";
 import {
@@ -250,10 +250,7 @@ function mergeContent(c: Partial<HomepageContent> | null): HomepageContent {
         phone: c.whatsapp?.phone ?? homepageDefaults.whatsapp?.phone ?? "",
         message: c.whatsapp?.message ?? homepageDefaults.whatsapp?.message ?? "",
         tooltip: c.whatsapp?.tooltip ?? homepageDefaults.whatsapp?.tooltip ?? "Chat with us!",
-        modalTitle:
-          c.whatsapp?.modalTitle ??
-          homepageDefaults.whatsapp?.modalTitle ??
-          "Iron Code",
+        modalTitle: c.whatsapp?.modalTitle ?? homepageDefaults.whatsapp?.modalTitle ?? "Iron Code",
         modalSubtitle:
           c.whatsapp?.modalSubtitle ??
           homepageDefaults.whatsapp?.modalSubtitle ??
@@ -1141,33 +1138,6 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
   useEffect(() => {
     loadAll();
   }, [loadAll]);
-
-  useEffect(() => {
-    const channel = supabase
-      .channel("homepage_drafts_admin")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "homepage_content_drafts", filter: "id=eq.1" },
-        async () => {
-          const dr = await supabase
-            .from("homepage_content_drafts")
-            .select("content, published_updated_at, updated_at")
-            .eq("id", 1)
-            .maybeSingle();
-          if (dr.data?.content) {
-            const c = dr.data.content as Partial<HomepageContent>;
-            const has = c && Object.keys(c).length;
-            setDraft(has ? mergeContent(c) : null);
-            setDraftUpdatedAt(has ? ((dr.data as any)?.updated_at as string) || null : null);
-            if (dr.data.published_updated_at) setPublishedUpdatedAt(dr.data.published_updated_at);
-          }
-        },
-      )
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [supabase]);
 
   // Device viewport widths for accurate responsive preview
   const DEVICE_WIDTHS = { desktop: 1440, tablet: 768, mobile: 375 } as const;
@@ -2162,12 +2132,7 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
         >
           {/* Scaling device preview stage */}
           <DevicePreviewStage deviceWidth={deviceViewportWidth}>
-            <DirectLandingRenderer
-              content={resolved}
-              device={mode}
-              context="admin-preview"
-              className="w-full"
-            />
+            <IronCodeLanding cmsData={resolved} />
           </DevicePreviewStage>
 
           <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/25 to-transparent" />
@@ -5362,6 +5327,17 @@ export function VisualBuilderPanel({ supabase, onNavigateTab, onSignOut }: Props
                   {i.label}
                 </button>
               ))}
+              <button
+                type="button"
+                className="admin-mobile-menu-item flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-white/80 hover:bg-white/5"
+                onClick={() => {
+                  if (onNavigateTab) onNavigateTab("media");
+                  setMobileMenuOpen(false);
+                }}
+              >
+                <span className="inline-flex w-6 justify-center">•</span>
+                Media
+              </button>
 
               <div className="mt-2 border-t border-white/10 pt-2">
                 <Button

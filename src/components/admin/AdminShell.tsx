@@ -112,7 +112,7 @@ export function AdminShell({
   }, [isMobile]);
 
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-background text-foreground">
+    <div className="flex h-[100dvh] overflow-hidden bg-background text-foreground font-sans antialiased">
       {!isMobile ? (
         <aside
           className={

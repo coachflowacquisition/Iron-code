@@ -316,7 +316,9 @@ export function PagesPanel({ supabase }: Props) {
                     placeholder="Page title"
                     className="w-full bg-transparent text-lg font-semibold text-foreground outline-none placeholder:text-muted-foreground"
                   />
-                  <div className="mt-1 text-xs text-muted-foreground">/p/{m.slug || "your-slug"}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    /p/{m.slug || "your-slug"}
+                  </div>
                 </div>
 
                 <PageEditor

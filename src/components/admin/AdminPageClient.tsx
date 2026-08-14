@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { supabase as globalSupabase } from "@/lib/supabase/client";
 import type { Tab, Lead } from "@/components/admin/types";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -16,7 +16,7 @@ import { SettingsPanel } from "@/components/admin/SettingsPanel";
 import { PagesPanel } from "@/components/admin/pages/PagesPanel";
 import { MediaPanel } from "@/components/admin/MediaPanel";
 
-import { BOOTSTRAP_ADMIN_EMAIL, isBootstrapAdmin, resolveAdminStatus } from "@/utils/auth";
+import { BOOTSTRAP_ADMIN_EMAILS, isBootstrapAdmin, resolveAdminStatus } from "@/utils/auth";
 
 type Props = {
   initialTab?: Tab;
@@ -77,7 +77,7 @@ export function AdminPageClient({ initialTab = "builder" }: Props) {
     let alive = true;
     let subscription: { unsubscribe: () => void } | null = null;
     (async () => {
-      const client = createBrowserSupabaseClient();
+      const client = globalSupabase;
       if (!alive) return;
 
       if (!client) {
@@ -218,7 +218,7 @@ export function AdminPageClient({ initialTab = "builder" }: Props) {
     );
   }
 
-  if (true) {
+  if (authStatus === "signedInAdmin") {
     return (
       <AdminShell
         tab={tab}
@@ -228,7 +228,11 @@ export function AdminPageClient({ initialTab = "builder" }: Props) {
         onSignOut={handleSignOut}
       >
         {tab === "builder" ? (
-          <VisualBuilderPanel supabase={supabase} onNavigateTab={setTab} onSignOut={handleSignOut} />
+          <VisualBuilderPanel
+            supabase={supabase}
+            onNavigateTab={setTab}
+            onSignOut={handleSignOut}
+          />
         ) : tab === "pages" ? (
           <PagesPanel supabase={supabase} />
         ) : tab === "leads" ? (
@@ -290,7 +294,7 @@ export function AdminPageClient({ initialTab = "builder" }: Props) {
           </div>
           <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200">
             <div>Signed in as: {sessionEmail || "Unknown"}</div>
-            <div>Allowed admin email: {BOOTSTRAP_ADMIN_EMAIL}</div>
+            <div>Allowed admin emails: {BOOTSTRAP_ADMIN_EMAILS.join(", ")}</div>
           </div>
           <div className="mt-4 flex items-center gap-3">
             <button

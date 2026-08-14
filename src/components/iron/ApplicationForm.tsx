@@ -55,10 +55,23 @@ export function ApplicationForm({ cmsData }: { cmsData?: any }) {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema), mode: "onBlur" });
 
+  const [error, setError] = useState<string | null>(null);
+
   const onSubmit = async (values: FormValues) => {
-    await new Promise((r) => setTimeout(r, 700));
-    console.info("Iron Code application received", { email: values.email });
-    setSubmitted(true);
+    try {
+      setError(null);
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) {
+        throw new Error("Failed to submit application");
+      }
+      setSubmitted(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "An unexpected error occurred");
+    }
   };
 
   return (
@@ -114,6 +127,11 @@ export function ApplicationForm({ cmsData }: { cmsData?: any }) {
               </motion.div>
             ) : (
               <form key="form" onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+                {error && (
+                  <div className="rounded-md border border-crimson/50 bg-crimson/10 p-4 text-sm text-crimson">
+                    {error}
+                  </div>
+                )}
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Full name" error={errors.name?.message}>
                     <input

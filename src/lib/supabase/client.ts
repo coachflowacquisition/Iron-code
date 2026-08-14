@@ -18,4 +18,12 @@ export function createBrowserSupabaseClient() {
   });
 }
 
-export const supabase = createBrowserSupabaseClient();
+const globalForSupabase = globalThis as unknown as {
+  supabase: ReturnType<typeof createBrowserSupabaseClient> | undefined;
+};
+
+export const supabase = globalForSupabase.supabase ?? createBrowserSupabaseClient();
+
+if (import.meta.env.DEV && supabase) {
+  globalForSupabase.supabase = supabase;
+}

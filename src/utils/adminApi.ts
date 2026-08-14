@@ -2,7 +2,7 @@ import type { User } from "@supabase/supabase-js";
 import { createServiceSupabaseClient } from "@/lib/supabase/server";
 import { serverEnv } from "@/lib/server-env";
 
-export const BOOTSTRAP_ADMIN_EMAIL = "mudasarimamofficial@gmail.com";
+import { BOOTSTRAP_ADMIN_EMAILS, isBootstrapAdmin, normEmail } from "./auth";
 
 export type AdminGate =
   | { ok: true; user: User; supabase: ReturnType<typeof createServiceSupabaseClient> }
@@ -21,10 +21,7 @@ export async function requireAdmin(req: Request): Promise<AdminGate> {
   const token = getBearerToken(req);
   if (!token) return { ok: false, status: 401, message: "Missing auth token" };
 
-  if (
-    !nonEmpty(serverEnv.VITE_SUPABASE_URL) ||
-    !nonEmpty(serverEnv.SUPABASE_SERVICE_ROLE_KEY)
-  ) {
+  if (!nonEmpty(serverEnv.VITE_SUPABASE_URL) || !nonEmpty(serverEnv.SUPABASE_SERVICE_ROLE_KEY)) {
     return { ok: false, status: 503, message: "Server misconfigured" };
   }
 
@@ -33,7 +30,7 @@ export async function requireAdmin(req: Request): Promise<AdminGate> {
   if (error || !data.user) return { ok: false, status: 401, message: "Invalid session" };
 
   const email = (data.user.email || "").trim().toLowerCase();
-  if (email === BOOTSTRAP_ADMIN_EMAIL) return { ok: true, user: data.user, supabase };
+  if (isBootstrapAdmin(email)) return { ok: true, user: data.user, supabase };
 
   const { data: profile } = await supabase
     .from("profiles")

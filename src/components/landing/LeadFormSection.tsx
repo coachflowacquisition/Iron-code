@@ -74,9 +74,9 @@ export function LeadFormSection({ content, section }: Props) {
       if (!tier) return;
       setValues((v) => ({ ...v, selected_tier: tier }));
     }
-    window.addEventListener("coachflow:selected-tier", onSelectedTier as EventListener);
+    window.addEventListener("ironcode:selected-tier", onSelectedTier as EventListener);
     return () =>
-      window.removeEventListener("coachflow:selected-tier", onSelectedTier as EventListener);
+      window.removeEventListener("ironcode:selected-tier", onSelectedTier as EventListener);
   }, []);
 
   return (
