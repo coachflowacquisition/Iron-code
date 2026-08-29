@@ -143,7 +143,7 @@ export function getRequiredPageDefinition(
           rich(
             "terms-service",
             "Service Overview",
-            "<p>Iron Code provides client acquisition advisory, systems, and execution support for selected coaching businesses. Engagements are accepted at our discretion after an application and fit conversation.</p>",
+            "<p>Iron Code is a 16-week transformation program for men who lead. Engagements are accepted at our discretion after an application and fit conversation.</p>",
           ),
           rich(
             "terms-application",
@@ -194,7 +194,7 @@ export function getRequiredPageDefinition(
     title: "Contact",
     navLabel: "Contact",
     metaTitle: "Contact | Iron Code",
-    metaDescription: "Contact Iron Code or apply for a client acquisition conversation.",
+    metaDescription: "Contact Iron Code or apply for the 16-week transformation program.",
     showInHeaderNav: false,
     showInFooterNav: true,
     status: "published",

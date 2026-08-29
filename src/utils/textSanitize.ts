@@ -1,13 +1,5 @@
 const replacements: Array<[string, string]> = [
-  ["CoachFlow Aquisition", "Iron Code"],
-  ["Coachflow Aquisition", "Iron Code"],
-  ["CoachFlow AI", "Iron Code"],
-  ["Coachflow AI", "Iron Code"],
-  ["Coach Flow AI", "Iron Code"],
-  ["Coachflow Acquisition", "Iron Code"],
-  ["CoachFlow", "Iron Code"],
-  ["Coachflow", "Iron Code"],
-  ["Coach Flow", "Iron Code"],
+  // Legacy replacements removed
   ["Î“Ã‡Ã¶", "-"],
   ["Î“Ã‡Ã´", "-"],
   ["â€”", "-"],

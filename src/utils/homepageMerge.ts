@@ -99,12 +99,11 @@ function neutralTierOutcome(name: string, value: string) {
   if (!/expected\s+\d|expected\s+.*booked|expected\s+.*qualified|\d+\+\s+calls/i.test(value))
     return value;
   const key = name.toLowerCase();
-  if (key.includes("starter"))
-    return "Built to establish a consistent qualified-conversation workflow.";
-  if (key.includes("growth"))
-    return "Built to scale multi-channel booked-call delivery with weekly optimization.";
-  if (key.includes("scale")) return "Built for full pipeline visibility and priority optimization.";
-  return "Built around qualified conversations, follow-up discipline, and pipeline visibility.";
+  if (key.includes("forge"))
+    return "Built to establish a consistent structural baseline.";
+  if (key.includes("command"))
+    return "Built for full 1:1 accountability and strategy.";
+  return "Built around discipline, accountability, and standard visibility.";
 }
 
 function neutralApplicationCopy(value: string, fallback: string) {
@@ -115,7 +114,7 @@ function neutralApplicationCopy(value: string, fallback: string) {
 
 function neutralAuditCopy(value: string) {
   if (/60[-\s]?second|answer\s+7\s+questions|show you exactly/i.test(value)) {
-    return "Take the client acquisition fit audit. Answer a few questions and we will show you where your lead generation may be leaking - and which tier fits your current stage.";
+    return "Take the audit. Answer a few questions and we will show you where your standard may be slipping — and which track fits your current stage.";
   }
   return value;
 }
